@@ -253,7 +253,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   object-fit: cover;
   object-position: 68% 22%;
   opacity: 0.7;
-  transform-origin: 68% 22%;
+  transform-origin: 68% 0%;
   animation: heroKenBurns 22s ease-out forwards;
 }
 @keyframes heroKenBurns {
