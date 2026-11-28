@@ -10,14 +10,25 @@
   setText('heroBadgeText', c.heroBadgeText);
   const heroHeadingEl = document.getElementById('heroHeading');
   if (heroHeadingEl && c.heroHeading) {
-    const words = c.heroHeading.trim().split(/\s+/);
-    const lastWord = words.pop();
+    // A literal line break in the admin text forces a line break here too;
+    // the gold accent always falls on the last word of the final line.
+    const lines = c.heroHeading.split('\n').map(l => l.trim()).filter(Boolean);
     heroHeadingEl.textContent = '';
-    heroHeadingEl.append(document.createTextNode(words.length ? words.join(' ') + ' ' : ''));
-    const accentSpan = document.createElement('span');
-    accentSpan.className = 'hero-heading-accent';
-    accentSpan.textContent = lastWord;
-    heroHeadingEl.appendChild(accentSpan);
+    lines.forEach((line, i) => {
+      const words = line.split(/\s+/);
+      const isLastLine = i === lines.length - 1;
+      if (!isLastLine) {
+        heroHeadingEl.append(document.createTextNode(line));
+        heroHeadingEl.appendChild(document.createElement('br'));
+        return;
+      }
+      const lastWord = words.pop();
+      heroHeadingEl.append(document.createTextNode(words.length ? words.join(' ') + ' ' : ''));
+      const accentSpan = document.createElement('span');
+      accentSpan.className = 'hero-heading-accent';
+      accentSpan.textContent = lastWord;
+      heroHeadingEl.appendChild(accentSpan);
+    });
   }
   const heroSubtitleEl = document.getElementById('heroSubtitle');
   if (heroSubtitleEl) {
