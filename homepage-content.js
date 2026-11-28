@@ -201,6 +201,9 @@
   setText('whyusEyebrow', c.whyusEyebrow);
   setText('whyusHeading', c.whyusHeading);
   setText('whyusSubtitle', c.whyusSubtitle);
+  setText('teamEyebrow', c.teamEyebrow);
+  setText('teamHeading', c.teamHeading);
+  setText('teamSubtitle', c.teamSubtitle);
   setText('awardsEyebrow', c.awardsEyebrow);
   const awardsHeadingEl = document.getElementById('awardsHeading');
   if (awardsHeadingEl && c.awardsHeading) {
@@ -238,12 +241,13 @@
               return `<span class="award-badge"><svg viewBox="0 0 24 24" fill="none">${iconSvg}</svg></span>`;
             })();
         return `
-        <div class="award-card">
+        <div class="award-card reveal">
           ${media}
           <h4>${a.title}</h4>
           ${meta ? `<span class="award-meta">${meta}</span>` : ''}
         </div>`;
       }).join('');
+      if (window.initReveal) window.initReveal(awardsGrid);
       awardsSection.style.display = '';
     } else {
       awardsSection.style.display = 'none';
@@ -255,11 +259,12 @@
   if (officeGrid && window.OFFICES_DATA) {
     const offices = [...window.OFFICES_DATA].sort((a, b) => a.sortOrder - b.sortOrder);
     officeGrid.innerHTML = offices.map(o => `
-      <div class="office-card reveal in-view">
+      <div class="office-card reveal">
         <span class="badge badge--gold">${o.badgeLabel}</span>
         <h3>${o.title}</h3>
         <p>${o.address}</p>
       </div>`).join('');
+    if (window.initReveal) window.initReveal(officeGrid);
 
     if (window.renderOfficeMap) window.renderOfficeMap(offices, 'mapRouteLines', 'mapNodes');
   }

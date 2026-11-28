@@ -65,7 +65,7 @@
       const lWaMessage = `Hi ${agent.name}, I'm interested in ${l.title} (${l.community}, ${l.city}). Could you share more details?`;
       const lWaHref = `https://wa.me/${agent.phone}?text=${encodeURIComponent(lWaMessage)}`;
       return `
-      <article class="listing-card reveal in-view" data-listing-id="${l.id}">
+      <article class="listing-card reveal" data-listing-id="${l.id}">
         <div class="listing-image">
           <img src="${l.hero}" alt="${l.title}, ${l.community}">
           <div class="card-badges-row">
@@ -91,6 +91,7 @@
         </div>
       </article>`;
     }).join('');
+    if (window.initReveal) window.initReveal(grid);
 
     grid.querySelectorAll('.listing-card[data-listing-id]').forEach(card => {
       card.style.cursor = 'pointer';
@@ -128,5 +129,6 @@
         ${t.authorContext ? `<div class="review-card-context">${esc(t.authorContext)}</div>` : ''}
         ${t.source ? `<div class="review-card-source">via ${esc(t.source)}</div>` : ''}
       </div>`).join('');
+    if (window.initReveal) window.initReveal(document.getElementById('agentReviewsGrid'));
   }
 })();

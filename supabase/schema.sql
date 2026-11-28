@@ -314,6 +314,9 @@ create table if not exists homepage_content (
   whyus_heading text not null default '',
   whyus_subtitle text not null default '',
   whyus_items jsonb not null default '[]',      -- [{title, description}] x4
+  team_eyebrow text not null default '',
+  team_heading text not null default '',
+  team_subtitle text not null default '',
   awards_eyebrow text not null default '',
   awards_heading text not null default '',
   awards_subtitle text not null default '',
@@ -365,6 +368,11 @@ alter table homepage_content add column if not exists awards_heading text not nu
 alter table homepage_content add column if not exists awards_subtitle text not null default '';
 alter table homepage_content add column if not exists awards jsonb not null default '[]';
 alter table homepage_content add column if not exists developers jsonb not null default '[]';
+
+-- ===== HOMEPAGE TEAM SECTION =====
+alter table homepage_content add column if not exists team_eyebrow text not null default 'Our People';
+alter table homepage_content add column if not exists team_heading text not null default 'Meet The Team';
+alter table homepage_content add column if not exists team_subtitle text not null default 'The consultants behind every deal — real people, real expertise, ready to help.';
 
 -- ===== SITE CHROME (header nav + footer, shared across every page) =====
 create table if not exists site_chrome (

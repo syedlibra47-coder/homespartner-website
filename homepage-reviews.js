@@ -36,4 +36,5 @@
       ${t.authorContext ? `<div class="review-card-context">${esc(t.authorContext)}</div>` : ''}
       ${t.source ? `<div class="review-card-source">via ${esc(t.source)}</div>` : ''}
     </div>`).join('');
+  if (window.initReveal) window.initReveal(gridEl);
 })();

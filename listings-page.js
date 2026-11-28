@@ -92,7 +92,7 @@
     const waMessage = `Hi, I'm interested in ${l.title} (${l.community}, ${l.city}). Could you share more details?`;
     const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
     return `
-    <article class="listing-card reveal in-view" data-type="${l.type}" data-category="${l.category.toLowerCase()}" data-beds="${bedsFilterValue(l.beds)}" data-search="${(l.title + ' ' + l.community + ' ' + l.city + ' ' + l.category).toLowerCase()}" data-listing-id="${l.id}">
+    <article class="listing-card reveal" data-type="${l.type}" data-category="${l.category.toLowerCase()}" data-beds="${bedsFilterValue(l.beds)}" data-search="${(l.title + ' ' + l.community + ' ' + l.city + ' ' + l.category).toLowerCase()}" data-listing-id="${l.id}">
       <div class="listing-image">
         <img src="${l.hero}" alt="${l.title}, ${l.community}">
         <div class="card-badges-row">
@@ -143,6 +143,7 @@
     currentFiltered = filtered;
 
     grid.innerHTML = filtered.map(cardHtml).join('');
+    if (window.initReveal) window.initReveal(grid);
     resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'property' : 'properties'}`;
     emptyState.classList.toggle('is-visible', filtered.length === 0);
 

@@ -56,7 +56,7 @@
     const waMessage = `Hi, I'm interested in ${p.title} (${p.community}). Could you share more details?`;
     const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
     return `
-    <article class="offplan-card reveal in-view" data-status="${p.status}" data-category="${p.category}" data-developer="${p.developer}" data-plan="${p.paymentPlans[0].segments[0].pct}" data-search="${(p.title + ' ' + p.community + ' ' + p.developer).toLowerCase()}" onclick="window.location.href='offplan-detail.html?id=${p.id}'">
+    <article class="offplan-card reveal" data-status="${p.status}" data-category="${p.category}" data-developer="${p.developer}" data-plan="${p.paymentPlans[0].segments[0].pct}" data-search="${(p.title + ' ' + p.community + ' ' + p.developer).toLowerCase()}" onclick="window.location.href='offplan-detail.html?id=${p.id}'">
       <div class="offplan-card-image">
         <img src="${p.hero}" alt="${p.title}, ${p.community}">
         <div class="card-badges-row">
@@ -99,6 +99,7 @@
     });
 
     grid.innerHTML = filtered.map(cardHtml).join('');
+    if (window.initReveal) window.initReveal(grid);
     resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'project' : 'projects'}`;
     emptyState.classList.toggle('is-visible', filtered.length === 0);
   }

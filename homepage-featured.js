@@ -14,7 +14,7 @@
       const waMessage = `Hi, I'm interested in ${l.title} (${l.community}, ${l.city}). Could you share more details?`;
       const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
       return `
-      <article class="listing-card reveal in-view" data-type="${l.type}" data-listing-id="${l.id}">
+      <article class="listing-card reveal" data-type="${l.type}" data-listing-id="${l.id}">
         <div class="listing-image">
           <img src="${l.hero}" alt="${l.title}, ${l.community}">
           <div class="card-badges-row">
@@ -44,6 +44,7 @@
     function renderListings(filter) {
       const list = filter === 'all' ? chosen : chosen.filter(l => l.type === filter);
       listingGrid.innerHTML = list.map(listingCardHtml).join('');
+      if (window.initReveal) window.initReveal(listingGrid);
       listingGrid.querySelectorAll('.listing-card[data-listing-id]').forEach(card => {
         card.style.cursor = 'pointer';
         card.addEventListener('click', (e) => {
@@ -85,7 +86,7 @@
       const waMessage = `Hi, I'm interested in ${p.title} (${p.community}). Could you share more details?`;
       const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
       return `
-      <article class="offplan-project reveal in-view" data-offplan-id="${p.id}">
+      <article class="offplan-project reveal" data-offplan-id="${p.id}">
         <div class="offplan-image">
           <img src="${p.hero}" alt="${p.title}, ${p.community}">
           <div class="card-badges-row">
@@ -113,6 +114,7 @@
     }
 
     offplanGrid.innerHTML = chosen.map(offplanCardHtml).join('');
+    if (window.initReveal) window.initReveal(offplanGrid);
     offplanGrid.querySelectorAll('.offplan-project[data-offplan-id]').forEach(card => {
       card.style.cursor = 'pointer';
       card.addEventListener('click', (e) => {

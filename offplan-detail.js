@@ -155,7 +155,7 @@
     const pWaMessage = `Hi, I'm interested in ${p.title} (${p.community}). Could you share more details?`;
     const pWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(pWaMessage)}`;
     return `
-    <article class="offplan-card reveal in-view" onclick="window.location.href='offplan-detail.html?id=${p.id}'">
+    <article class="offplan-card reveal" onclick="window.location.href='offplan-detail.html?id=${p.id}'">
       <div class="offplan-card-image">
         <img src="${p.hero}" alt="${p.title}, ${p.community}">
         <div class="card-badges-row">
@@ -181,4 +181,5 @@
       </div>
     </article>`;
   }).join('');
+  if (window.initReveal) window.initReveal(document.getElementById('similarOffplanGrid'));
 })();

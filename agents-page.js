@@ -54,7 +54,7 @@
       const waMessage = `Hi ${a.name}, I'd like to know more about a property.`;
       const waHref = `https://wa.me/${a.phone}?text=${encodeURIComponent(waMessage)}`;
       return `
-      <div class="agent-card team-agent-card">
+      <div class="agent-card team-agent-card reveal">
         <a href="agent-detail.html?id=${a.id}" class="agent-avatar${a.photoUrl ? ' agent-avatar--photo' : ''}">${avatar}</a>
         <h3><a href="agent-detail.html?id=${a.id}">${a.name}</a></h3>
         <p class="agent-role">${a.title}</p>
@@ -72,6 +72,7 @@
         <a href="agent-detail.html?id=${a.id}" class="card-link agent-view-profile">View Profile &rarr;</a>
       </div>`;
     }).join('');
+    if (window.initReveal) window.initReveal(grid);
   }
 
   function applyFilters() {

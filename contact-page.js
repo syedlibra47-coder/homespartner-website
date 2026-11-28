@@ -54,23 +54,25 @@
         </a>`);
       }
       return `
-      <div class="contact-office-card reveal in-view">
+      <div class="contact-office-card reveal">
         <span class="badge badge--gold">${o.badgeLabel}</span>
         <h3>${o.title}</h3>
         <p class="contact-office-address">${o.address}</p>
         <div class="contact-office-methods">${methods.join('')}</div>
       </div>`;
     }).join('');
+    if (window.initReveal) window.initReveal(grid);
   }
 
   // ----- FAQ accordion -----
   const faqList = document.getElementById('contactFaqList');
   if (faqList) {
     faqList.innerHTML = faqs.map((f, i) => `
-      <details class="faq-item reveal in-view"${i === 0 ? ' open' : ''}>
+      <details class="faq-item reveal"${i === 0 ? ' open' : ''}>
         <summary>${f.question}</summary>
         <p>${f.answer}</p>
       </details>`).join('');
+    if (window.initReveal) window.initReveal(faqList);
   }
 
   // ----- World map: pins + routes computed from lat/long -----

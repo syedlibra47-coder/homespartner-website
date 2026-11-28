@@ -215,7 +215,7 @@
     const sWaMessage = `Hi, I'm interested in ${l.title} (${l.community}, ${l.city}). Could you share more details?`;
     const sWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(sWaMessage)}`;
     return `
-    <article class="listing-card" onclick="window.location.href='listing-detail.html?id=${l.id}'" style="cursor:pointer;">
+    <article class="listing-card reveal" onclick="window.location.href='listing-detail.html?id=${l.id}'" style="cursor:pointer;">
       <div class="listing-image">
         <img src="${l.hero}" alt="${l.title}, ${l.community}">
         <div class="card-badges-row">
@@ -241,4 +241,5 @@
       </div>
     </article>`;
   }).join('');
+  if (window.initReveal) window.initReveal(document.getElementById('similarGrid'));
 })();

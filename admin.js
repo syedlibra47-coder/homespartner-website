@@ -1635,6 +1635,7 @@
     hp_officesEyebrow: 'offices_eyebrow', hp_officesHeading: 'offices_heading', hp_officesSubtitle: 'offices_subtitle',
     hp_youtubeEyebrow: 'youtube_eyebrow', hp_youtubeHeading: 'youtube_heading', hp_youtubeSubtitle: 'youtube_subtitle',
     hp_whyusEyebrow: 'whyus_eyebrow', hp_whyusHeading: 'whyus_heading', hp_whyusSubtitle: 'whyus_subtitle',
+    hp_teamEyebrow: 'team_eyebrow', hp_teamHeading: 'team_heading', hp_teamSubtitle: 'team_subtitle',
     hp_awardsEyebrow: 'awards_eyebrow', hp_awardsHeading: 'awards_heading', hp_awardsSubtitle: 'awards_subtitle',
     hp_ctaHeading: 'cta_heading', hp_ctaSubtitle: 'cta_subtitle'
   };

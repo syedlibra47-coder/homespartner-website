@@ -41,6 +41,9 @@ window.HOMEPAGE_CONTENT_DATA = {
     { title: "End-to-End Service", description: "From listing to lease to long-term management — all under one roof." },
     { title: "Verified Listings", description: "Every property and developer vetted before it reaches you." }
   ],
+  teamEyebrow: "Our People",
+  teamHeading: "Meet The Team",
+  teamSubtitle: "The consultants behind every deal — real people, real expertise, ready to help.",
   awardsEyebrow: "Recognition",
   awardsHeading: "Awards & Recognition",
   awardsSubtitle: "",

@@ -55,7 +55,11 @@ document.querySelectorAll('[data-carousel-next]').forEach(btn => {
 });
 
 // ===== Scroll reveal =====
-const revealEls = document.querySelectorAll('.reveal');
+// A single observer shared sitewide. Static .reveal elements present at load
+// are picked up immediately below; any script that injects more content
+// later (card grids, carousels, etc.) calls window.initReveal(container) to
+// bring its new .reveal elements into the same system, staggered by their
+// position among siblings so a grid cascades in rather than popping at once.
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -63,8 +67,22 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.15 });
-revealEls.forEach(el => revealObserver.observe(el));
+}, { threshold: 0.12 });
+
+window.initReveal = function (root) {
+  const scope = root || document;
+  const siblingIndex = new Map();
+  scope.querySelectorAll('.reveal:not(.reveal-bound)').forEach(el => {
+    el.classList.add('reveal-bound');
+    const parent = el.parentElement;
+    const index = siblingIndex.get(parent) || 0;
+    siblingIndex.set(parent, index + 1);
+    if (!el.style.transitionDelay) el.style.transitionDelay = Math.min(index * 70, 420) + 'ms';
+    revealObserver.observe(el);
+  });
+};
+
+window.initReveal();
 
 // ===== YouTube click-to-play =====
 document.querySelectorAll('.youtube-card[data-video-id]').forEach(card => {

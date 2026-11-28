@@ -45,10 +45,11 @@
   const coreValuesGrid = document.getElementById('coreValuesGrid');
   if (coreValuesGrid && content.coreValues) {
     coreValuesGrid.innerHTML = content.coreValues.map(v => `
-      <div class="core-value-card">
+      <div class="core-value-card reveal">
         <h4>${v.title}</h4>
         <p>${v.tagline}</p>
       </div>`).join('');
+    if (window.initReveal) window.initReveal(coreValuesGrid);
   }
 
   // ----- Job listings -----
@@ -67,7 +68,7 @@
         if (j.experienceLevel) metaBits.push(j.experienceLevel);
         metaBits.push(j.jobType);
         return `
-        <div class="careers-role-row careers-role-row--full">
+        <div class="careers-role-row careers-role-row--full reveal">
           <div class="careers-role-info">
             <span class="careers-role-title">${j.title}</span>
             <span class="careers-role-meta">${metaBits.join(' · ')}</span>
@@ -76,6 +77,7 @@
           <a href="${applyHref}" class="btn btn-navy btn-sm">Apply &rarr;</a>
         </div>`;
       }).join('');
+      if (window.initReveal) window.initReveal(jobsList);
     }
   }
 
@@ -83,9 +85,10 @@
   const faqList = document.getElementById('careersFaqList');
   if (faqList && content.faqs) {
     faqList.innerHTML = content.faqs.map((f, i) => `
-      <details class="faq-item reveal in-view"${i === 0 ? ' open' : ''}>
+      <details class="faq-item reveal"${i === 0 ? ' open' : ''}>
         <summary>${f.question}</summary>
         <p>${f.answer}</p>
       </details>`).join('');
+    if (window.initReveal) window.initReveal(faqList);
   }
 })();
