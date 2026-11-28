@@ -130,13 +130,28 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.88);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  border-color: var(--line);
+  box-shadow: 0 10px 30px rgba(31,39,92,0.1);
 }
-.site-header.scrolled { background: rgba(255, 255, 255, 0.94); border-color: var(--line); box-shadow: 0 10px 30px rgba(31,39,92,0.1); }
+
+/* Transparent (pre-scroll) state sits on the dark hero photo, so nav text
+   goes light with a soft shadow for legibility against varied photo detail. */
+.site-header:not(.scrolled) .main-nav > a,
+.site-header:not(.scrolled) .main-nav > .nav-dropdown > a {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+}
+.site-header:not(.scrolled) .main-nav > a::after { background: var(--gold-light); }
+.site-header:not(.scrolled) .nav-toggle span { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.35); }
+.site-header:not(.scrolled) .brand-logo { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
 
 .header-inner {
   display: flex;
