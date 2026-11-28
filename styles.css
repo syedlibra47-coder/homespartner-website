@@ -57,7 +57,7 @@ img { max-width: 100%; display: block; }
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 14px;
 }
 
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--heading-color); }
