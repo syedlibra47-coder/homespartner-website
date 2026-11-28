@@ -28,16 +28,14 @@
             <p class="listing-overlay-eyebrow">${l.community}, ${l.city}</p>
             <h3 class="listing-overlay-title">${l.title}</h3>
             <p class="listing-overlay-sub">${l.beds === 'Studio' ? 'Studio' : l.beds + ' Beds'} &middot; ${l.baths} Baths</p>
-          </div>
-        </div>
-        <div class="listing-footer-stats">
-          <div class="listing-specs">
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${l.beds === 'Studio' ? 'Studio' : l.beds + ' Beds'}</span>
-            <span><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 8.5h17M8.5 3.5v17" stroke="currentColor" stroke-width="1.8"/></svg>${l.sqft} sqft</span>
-          </div>
-          <div class="listing-price-row">
-            <span class="listing-price-tag">${l.priceLabel}${l.priceSuffix ? ` <span>${l.priceSuffix}</span>` : ''}</span>
-            <a href="listing-detail.html?id=${l.id}" class="listing-view-link">View Details &rarr;</a>
+            <div class="listing-specs">
+              <span><svg viewBox="0 0 24 24" fill="none"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${l.beds === 'Studio' ? 'Studio' : l.beds + ' Beds'}</span>
+              <span><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 8.5h17M8.5 3.5v17" stroke="currentColor" stroke-width="1.8"/></svg>${l.sqft} sqft</span>
+            </div>
+            <div class="listing-price-row">
+              <span class="listing-price-tag">${l.priceLabel}${l.priceSuffix ? ` <span>${l.priceSuffix}</span>` : ''}</span>
+              <a href="listing-detail.html?id=${l.id}" class="listing-view-link">View Details &rarr;</a>
+            </div>
           </div>
         </div>
       </article>`;
@@ -101,16 +99,14 @@
             <p class="listing-overlay-eyebrow">${p.community}</p>
             <h3 class="listing-overlay-title">${p.title}</h3>
             <p class="listing-overlay-sub">By ${p.developer}</p>
-          </div>
-        </div>
-        <div class="listing-footer-stats">
-          <div class="listing-specs">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>${unitRangeLabel(p.unitTypes)}</span>
-            <span>Handover ${p.handover}</span>
-          </div>
-          <div class="listing-price-row">
-            <span class="listing-price-tag">from ${p.priceLabel}</span>
-            <a href="offplan-detail.html?id=${p.id}" class="listing-view-link">Discover More &rarr;</a>
+            <div class="listing-specs">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>${unitRangeLabel(p.unitTypes)}</span>
+              <span>Handover ${p.handover}</span>
+            </div>
+            <div class="listing-price-row">
+              <span class="listing-price-tag">from ${p.priceLabel}</span>
+              <a href="offplan-detail.html?id=${p.id}" class="listing-view-link">Discover More &rarr;</a>
+            </div>
           </div>
         </div>
       </article>`;

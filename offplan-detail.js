@@ -169,16 +169,14 @@
           <p class="listing-overlay-eyebrow">${p.community}</p>
           <h3 class="listing-overlay-title">${p.title}</h3>
           <p class="listing-overlay-sub">By ${p.developer}</p>
-        </div>
-      </div>
-      <div class="offplan-card-body">
-        <div class="listing-specs">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>${unitRangeLabel(p.unitTypes)}</span>
-          <span>Handover ${p.handover}</span>
-        </div>
-        <div class="listing-price-row">
-          <span class="listing-price-tag">from ${p.priceLabel}</span>
-          <a href="offplan-detail.html?id=${p.id}" class="listing-view-link" onclick="event.stopPropagation()">Discover More &rarr;</a>
+          <div class="listing-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 19h18M6 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>${unitRangeLabel(p.unitTypes)}</span>
+            <span>Handover ${p.handover}</span>
+          </div>
+          <div class="listing-price-row">
+            <span class="listing-price-tag">from ${p.priceLabel}</span>
+            <a href="offplan-detail.html?id=${p.id}" class="listing-view-link" onclick="event.stopPropagation()">Discover More &rarr;</a>
+          </div>
         </div>
       </div>
     </article>`;
