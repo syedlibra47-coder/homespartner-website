@@ -56,7 +56,7 @@ img { max-width: 100%; display: block; }
 .container {
   width: 100%;
   margin: 0 auto;
-  padding: 0 4px;
+  padding: 0 4rem;
 }
 
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--heading-color); }
@@ -1634,6 +1634,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 }
 
 .footer-logo { filter: brightness(0) invert(1); opacity: 0.9; }
+.footer-brand { min-width: 0; }
 .footer-brand p { font-size: 0.9rem; max-width: 260px; margin-bottom: 10px; }
 .footer-email { color: var(--gold-light); font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; }
 .footer-email:hover { color: #fff; }
@@ -1657,7 +1658,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 #footerColumns { display: contents; }
 .footer-col h5 { color: #fff; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.92rem; }
 .footer-col a:hover { color: var(--gold-light); }
 
