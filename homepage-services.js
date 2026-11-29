@@ -1,8 +1,12 @@
+// "What We Do" sticky stacked scroll-reveal — each service is a full-viewport
+// slide; CSS position:sticky (see .service-slide-wrap/.service-slide in
+// styles.css) makes each slide hold in place, then the next one slides up
+// over it, like the panel reveal at bytecorp.studio's "What We Do" section.
 (async function () {
   if (window.dataReady) await window.dataReady;
 
-  const grid = document.getElementById('serviceGridHome');
-  if (!grid || !window.SERVICES_DATA) return;
+  const stack = document.getElementById('serviceGridHome');
+  if (!stack || !window.SERVICES_DATA) return;
 
   const services = [...window.SERVICES_DATA].sort((a, b) => a.sortOrder - b.sortOrder);
 
@@ -16,33 +20,25 @@
   };
   const fallbackImage = 'assets/photos/palm-jumeirah.jpg';
 
-  grid.innerHTML = services.map((s, i) => {
+  stack.innerHTML = services.map((s, i) => {
     const href = s.id === 'offplan-projects' ? 'offplan-listings.html' : `services.html#${s.id}`;
     const image = serviceImages[s.id] || fallbackImage;
+    const description = s.pageDescription || s.cardSummary || '';
     return `
-    <div class="service-card reveal" data-href="${href}" data-service-id="${s.id}">
-      <div class="service-image">
-        <img src="${image}" alt="${s.title}">
-        <span class="service-index">${String(i + 1).padStart(2, '0')}</span>
-        <div class="service-image-overlay">
-          <div class="service-image-overlay-text">
-            <h3>${s.title}</h3>
-            <p>${s.cardSummary}</p>
-          </div>
-          <a href="${href}" class="service-arrow-btn" aria-label="${s.ctaLabel}" onclick="event.stopPropagation()">
+    <div class="service-slide-wrap">
+      <div class="service-slide" data-service-id="${s.id}">
+        <div class="service-slide-media">
+          <img src="${image}" alt="${s.title}" loading="lazy">
+        </div>
+        <div class="container service-slide-inner">
+          <span class="service-slide-index">${String(i + 1).padStart(2, '0')}</span>
+          <h3 class="service-slide-title">${s.title}</h3>
+          <p class="service-slide-desc">${description}</p>
+          <a href="${href}" class="service-slide-link">${s.ctaLabel || 'Learn More'}
             <svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
       </div>
     </div>`;
   }).join('');
-  if (window.initReveal) window.initReveal(grid);
-
-  grid.querySelectorAll('.service-card[data-href]').forEach(card => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a, button, input, select, textarea')) return;
-      window.location.href = card.dataset.href;
-    });
-  });
 })();

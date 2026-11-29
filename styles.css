@@ -653,108 +653,88 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .carousel-arrow--light:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
 
 /* ===== SERVICES ===== */
-.services { padding: 24px 0 30px; }
-.services .section-head { margin-bottom: 14px; }
-.services .section-head h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin-bottom: 6px; }
-.services .section-sub { font-size: 0.86rem; }
+.services { padding: 100px 0 0; background: var(--paper); }
 
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: auto;
-  gap: 3px;
-}
-
-/* Grid shape referenced from dubairapidproperties.com: two large featured
-   tiles across the top, four even tiles in a row beneath. */
-.service-card[data-service-id="buying"] { grid-column: 1 / 3; grid-row: 1; aspect-ratio: 1.15 / 1; }
-.service-card[data-service-id="rent"] { grid-column: 3 / 5; grid-row: 1; aspect-ratio: 1.15 / 1; }
-.service-card[data-service-id="sell"] { grid-column: 1 / 2; grid-row: 2; aspect-ratio: 1.35 / 1; }
-.service-card[data-service-id="offplan-projects"] { grid-column: 2 / 3; grid-row: 2; aspect-ratio: 1.35 / 1; }
-.service-card[data-service-id="property-management"] { grid-column: 3 / 4; grid-row: 2; aspect-ratio: 1.35 / 1; }
-.service-card[data-service-id="property-maintenance"] { grid-column: 4 / 5; grid-row: 2; aspect-ratio: 1.35 / 1; }
-
-.service-card {
-  position: relative;
+/* Sticky stacked scroll reveal (one full-viewport slide per service). Each
+   wrapper is 2x viewport tall: the sticky slide inside holds in place for
+   the first viewport-height of scroll, then scrolls away while the next
+   slide's wrapper reaches the top and its own sticky slide slides up to
+   cover it -- the "fold reveal" effect, pure CSS, no JS required. */
+.service-stack { position: relative; }
+.service-slide-wrap { height: 200vh; position: relative; }
+.service-slide {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  border-radius: 0;
-  transition: box-shadow 0.4s ease;
+  background: var(--navy);
 }
-.service-card[data-service-id="buying"] .service-image-overlay h3,
-.service-card[data-service-id="rent"] .service-image-overlay h3 { font-size: 1.1rem; }
-.service-card[data-service-id="buying"] .service-image-overlay p,
-.service-card[data-service-id="rent"] .service-image-overlay p { font-size: 0.88rem; }
-
-.service-image {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.service-image img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(.4,0,.2,1);
-}
-.service-card[data-service-id="rent"] .service-image,
-.service-card[data-service-id="sell"] .service-image {
-  background: var(--navy-deep);
-}
-.service-card[data-service-id="rent"] .service-image img,
-.service-card[data-service-id="sell"] .service-image img {
-  object-fit: contain;
-}
-.service-card:hover .service-image img {
-  transform: scale(1.08);
-}
-.service-image::after {
+.service-slide-media { position: absolute; inset: 0; }
+.service-slide-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.service-slide-media::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,15,46,0) 35%, rgba(10,15,46,0.85) 100%);
+  background: linear-gradient(100deg, rgba(10,15,46,0.94) 0%, rgba(10,15,46,0.8) 38%, rgba(10,15,46,0.4) 68%, rgba(10,15,46,0.1) 100%);
 }
-.service-index { display: none; }
 
-.service-image-overlay {
-  position: absolute;
-  left: 20px; right: 16px; bottom: 16px;
+.service-slide-inner {
+  position: relative;
   z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+  max-width: 620px;
+  padding-top: 110px;
 }
-.service-image-overlay-text { min-width: 0; }
-.service-image-overlay h3 {
-  margin: 0;
+.service-slide-index {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--gold-light);
+  opacity: 0.55;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.service-slide-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.1;
   color: #fff;
-  font-family: var(--font-body);
+  margin: 0 0 22px;
+}
+.service-slide-desc {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.82);
+  max-width: 480px;
+  margin: 0 0 36px;
+}
+.service-slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  color: var(--navy-deep);
   font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 14px 30px rgba(169, 138, 69, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.service-image-overlay p {
-  margin: 5px 0 0;
-  color: rgba(255,255,255,0.75);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.service-slide-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+.service-slide-link:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(169, 138, 69, 0.4); }
+
+@media (max-width: 720px) {
+  .service-slide-wrap { height: 160vh; }
+  .service-slide-inner { padding-top: 90px; max-width: 100%; }
+  .service-slide-desc { max-width: 100%; }
+  .service-slide-media::after {
+    background: linear-gradient(180deg, rgba(10,15,46,0.5) 0%, rgba(10,15,46,0.88) 55%, rgba(10,15,46,0.97) 100%);
+  }
 }
-.service-arrow-btn {
-  flex-shrink: 0;
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #fff;
-  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-.service-arrow-btn svg { width: 15px; height: 15px; }
-.service-arrow-btn:hover { background: var(--gold-light); color: var(--navy-deep); border-color: var(--gold-light); }
 
 .card-link {
   color: var(--gold-dark);
@@ -1673,12 +1653,6 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   .main-nav { display: none; }
   .nav-toggle { display: flex; }
   .header-actions .btn-sm { display: none; }
-  .service-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 1 / 1; }
-  .service-card[data-service-id="buying"] .service-image-overlay h3,
-  .service-card[data-service-id="rent"] .service-image-overlay h3 { font-size: 0.92rem; }
-  .service-card[data-service-id="buying"] .service-image-overlay p,
-  .service-card[data-service-id="rent"] .service-image-overlay p { font-size: 0.82rem; }
   .office-grid { grid-template-columns: repeat(2, 1fr); }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
@@ -1698,7 +1672,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 @media (max-width: 720px) {
   .hero, .page-hero:not(.page-hero--banner) { padding: 150px 0 70px; }
-  .service-grid, .office-grid, .why-grid { grid-template-columns: 1fr; }
+  .office-grid, .why-grid { grid-template-columns: 1fr; }
   .listing-card { flex-basis: 86vw; }
   .offplan-project { flex-basis: 88vw; }
   .row-head { flex-direction: column; align-items: flex-start; }
