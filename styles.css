@@ -655,13 +655,13 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 /* ===== SERVICES ===== */
 .services { padding: 100px 0 0; background: var(--paper); }
 
-/* Sticky stacked scroll reveal (one full-viewport slide per service). Each
-   wrapper is 2x viewport tall: the sticky slide inside holds in place for
-   the first viewport-height of scroll, then scrolls away while the next
-   slide's wrapper reaches the top and its own sticky slide slides up to
-   cover it -- the "fold reveal" effect, pure CSS, no JS required. */
+/* Sticky stacked scroll reveal (one full-viewport slide per service). Every
+   slide is a direct sibling here (not individually wrapped) so they share
+   one containing block: once a slide becomes stuck at top:0 it stays
+   pinned -- it never has to release or scroll away on its own -- and simply
+   gets painted over once the next slide (later in source order) reaches
+   the top and becomes stuck itself. Pure CSS, no JS required. */
 .service-stack { position: relative; }
-.service-slide-wrap { height: 200vh; position: relative; }
 .service-slide {
   position: sticky;
   top: 0;
@@ -728,7 +728,6 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .service-slide-link:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(169, 138, 69, 0.4); }
 
 @media (max-width: 720px) {
-  .service-slide-wrap { height: 160vh; }
   .service-slide-inner { padding-top: 90px; max-width: 100%; }
   .service-slide-desc { max-width: 100%; }
   .service-slide-media::after {
