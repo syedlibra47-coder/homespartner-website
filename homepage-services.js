@@ -41,4 +41,45 @@
       </div>
     </div>`;
   }).join('');
+
+  // ----- Progress/jump navigation -----
+  // Lets a visitor see how many services are left and jump straight to one,
+  // instead of having to scroll through all 6 full-screen slides blind.
+  const nav = document.createElement('div');
+  nav.className = 'service-nav';
+  nav.id = 'serviceNav';
+  nav.innerHTML = services.map((s, i) =>
+    `<button type="button" class="service-nav-dot" data-index="${i}" aria-label="Jump to ${s.title}"></button>`
+  ).join('');
+  stack.insertAdjacentElement('afterend', nav);
+
+  const slideEls = [...stack.querySelectorAll('.service-slide')];
+  const dotEls = [...nav.querySelectorAll('.service-nav-dot')];
+
+  dotEls.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      slideEls[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Sticky slides keep a full-viewport bounding rect long after they're
+  // visually covered, so IntersectionObserver can't tell which one is on
+  // top. Instead work out the active slide directly from how far we've
+  // scrolled into the stack.
+  function updateNav() {
+    const rect = stack.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // +1px epsilon absorbs sub-pixel scroll rounding right at a slide boundary
+    const idx = Math.max(0, Math.min(slideEls.length - 1, Math.floor((-rect.top + 1) / vh)));
+    dotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
+    nav.classList.toggle('is-visible', rect.top < vh && rect.bottom > 0);
+  }
+  let navTicking = false;
+  window.addEventListener('scroll', () => {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(() => { updateNav(); navTicking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
 })();
