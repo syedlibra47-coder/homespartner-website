@@ -255,22 +255,28 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion) {
         let awardsAutoTimer = null;
+        let awardsPage = 0;
         const awardsStep = () => {
           const card = awardsGrid.querySelector('.award-card');
           if (!card) return 0;
           const gap = parseFloat(getComputedStyle(awardsGrid).columnGap || getComputedStyle(awardsGrid).gap) || 28;
           return card.getBoundingClientRect().width + gap;
         };
+        // Drive the target position from our own page counter rather than
+        // reading scrollLeft back -- at a fast interval the previous smooth
+        // scroll may not have settled yet, and scrollBy from a stale
+        // position was causing it to drift instead of stepping through
+        // every card.
         const awardsAdvance = () => {
+          const step = awardsStep();
           const maxScroll = awardsGrid.scrollWidth - awardsGrid.clientWidth;
-          if (awardsGrid.scrollLeft >= maxScroll - 4) {
-            awardsGrid.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            awardsGrid.scrollBy({ left: awardsStep(), behavior: 'smooth' });
-          }
+          if (step <= 0 || maxScroll <= 0) return;
+          const totalPages = Math.ceil(maxScroll / step) + 1;
+          awardsPage = (awardsPage + 1) % totalPages;
+          awardsGrid.scrollTo({ left: Math.min(awardsPage * step, maxScroll), behavior: 'smooth' });
         };
         const stopAwardsAuto = () => { if (awardsAutoTimer) clearInterval(awardsAutoTimer); };
-        const startAwardsAuto = () => { stopAwardsAuto(); awardsAutoTimer = setInterval(awardsAdvance, 4000); };
+        const startAwardsAuto = () => { stopAwardsAuto(); awardsAutoTimer = setInterval(awardsAdvance, 3000); };
         startAwardsAuto();
         awardsGrid.addEventListener('mouseenter', stopAwardsAuto);
         awardsGrid.addEventListener('mouseleave', startAwardsAuto);
