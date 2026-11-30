@@ -1,4 +1,4 @@
-// 2-minute property-match quiz: six quick questions, then a contact capture
+// Property-match quiz: a few quick questions, then a contact capture
 // step. Submits as a lead (lead_type 'quiz') with the answers stored in
 // search_criteria, same table as enquiries/valuations/saved searches, so it
 // shows up in the admin Leads tab alongside everything else.
@@ -14,10 +14,9 @@
   const QUESTIONS = [
     { key: 'need', label: 'What are you looking for?', options: ['Buy a ready home', 'Rent a home', 'Invest off-plan'] },
     { key: 'budget', label: "What's your budget?", options: ['Under AED 1M', 'AED 1M – 2M', 'AED 2M – 5M', 'AED 5M+'] },
-    { key: 'bedrooms', label: 'How many bedrooms?', options: ['Studio', '1 bedroom', '2 bedrooms', '3+ bedrooms'] },
+    { key: 'bedrooms', label: 'How many bedrooms?', options: ['Studio', '1 bedroom', '2 bedrooms', '3+ bedrooms', 'Townhouse', 'Villa'] },
     { key: 'areaType', label: 'Which kind of area suits you?', options: ['Waterfront', 'City centre', 'Family community', 'Open to suggestions'] },
-    { key: 'purpose', label: "What's it for?", options: ['To live in', 'Rental income', 'Golden Visa', 'Holiday home'] },
-    { key: 'timeline', label: 'When do you want to move forward?', options: ['Within a month', 'In 1–3 months', 'In 3–6 months', 'Just exploring'] }
+    { key: 'purpose', label: "What's it for?", options: ['To live in', 'Rental income', 'Golden Visa', 'Holiday home'] }
   ];
 
   let step = 0;
