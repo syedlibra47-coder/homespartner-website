@@ -249,6 +249,36 @@
       }).join('');
       if (window.initReveal) window.initReveal(awardsGrid);
       awardsSection.style.display = '';
+
+      // Auto-advancing slider -- pauses on hover/touch/manual navigation so
+      // it never fights the visitor, and loops back to the start at the end.
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        let awardsAutoTimer = null;
+        const awardsStep = () => {
+          const card = awardsGrid.querySelector('.award-card');
+          if (!card) return 0;
+          const gap = parseFloat(getComputedStyle(awardsGrid).columnGap || getComputedStyle(awardsGrid).gap) || 28;
+          return card.getBoundingClientRect().width + gap;
+        };
+        const awardsAdvance = () => {
+          const maxScroll = awardsGrid.scrollWidth - awardsGrid.clientWidth;
+          if (awardsGrid.scrollLeft >= maxScroll - 4) {
+            awardsGrid.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            awardsGrid.scrollBy({ left: awardsStep(), behavior: 'smooth' });
+          }
+        };
+        const stopAwardsAuto = () => { if (awardsAutoTimer) clearInterval(awardsAutoTimer); };
+        const startAwardsAuto = () => { stopAwardsAuto(); awardsAutoTimer = setInterval(awardsAdvance, 4000); };
+        startAwardsAuto();
+        awardsGrid.addEventListener('mouseenter', stopAwardsAuto);
+        awardsGrid.addEventListener('mouseleave', startAwardsAuto);
+        awardsGrid.addEventListener('touchstart', stopAwardsAuto, { passive: true });
+        document.querySelectorAll('[data-carousel-prev="awardsGrid"], [data-carousel-next="awardsGrid"]').forEach(btn => {
+          btn.addEventListener('click', () => { stopAwardsAuto(); setTimeout(startAwardsAuto, 6000); });
+        });
+      }
     } else {
       awardsSection.style.display = 'none';
     }

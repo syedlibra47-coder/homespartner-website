@@ -1525,9 +1525,9 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 }
 .awards-grid::-webkit-scrollbar { display: none; }
 .award-card {
-  /* Exactly 5 cards per "page" on desktop -- the rest sit just offscreen
-     and slide into view via the prev/next arrows or a swipe. */
-  flex: 0 0 calc((100% - 4 * 28px) / 5);
+  /* Exactly 4 cards per "page" on desktop -- the rest sit just offscreen
+     and slide into view automatically, via the prev/next arrows, or a swipe. */
+  flex: 0 0 calc((100% - 3 * 28px) / 4);
   scroll-snap-align: start;
   background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.14);
