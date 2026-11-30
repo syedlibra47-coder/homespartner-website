@@ -255,6 +255,10 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-soft) 100%);
   padding: 170px 0 0;
   color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -348,7 +352,19 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   .network-diagram .node--hub .pulse { display: none; }
 }
 
-.hero-inner { position: relative; z-index: 2; text-align: left; padding-bottom: 70px; }
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* Anchors the search card to the bottom of the full-height hero, with the
+   headline block sitting naturally near the top -- matches a tall,
+   full-bleed hero instead of a short content-sized band. */
+.hero-inner .search-panel { margin-top: auto; }
 
 /* ===== SCROLL REVEAL ===== */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(.2,.7,.3,1), transform 0.7s cubic-bezier(.2,.7,.3,1); }
@@ -544,9 +560,9 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 .hero h1 {
   color: #fff;
-  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
   line-height: 1.06;
-  max-width: 680px;
+  max-width: 760px;
   margin: 0 0 20px;
 }
 
