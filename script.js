@@ -37,20 +37,22 @@ if (searchToggle) {
 }
 
 // ===== Carousel arrow controls =====
+function carouselStep(track) {
+  const card = track.querySelector(':scope > *');
+  if (!card) return 340;
+  const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 26;
+  return card.getBoundingClientRect().width + gap;
+}
 document.querySelectorAll('[data-carousel-prev]').forEach(btn => {
   btn.addEventListener('click', () => {
     const track = document.getElementById(btn.dataset.carouselPrev);
-    const card = track.querySelector(':scope > *');
-    const step = card ? card.getBoundingClientRect().width + 26 : 340;
-    track.scrollBy({ left: -step, behavior: 'smooth' });
+    track.scrollBy({ left: -carouselStep(track), behavior: 'smooth' });
   });
 });
 document.querySelectorAll('[data-carousel-next]').forEach(btn => {
   btn.addEventListener('click', () => {
     const track = document.getElementById(btn.dataset.carouselNext);
-    const card = track.querySelector(':scope > *');
-    const step = card ? card.getBoundingClientRect().width + 26 : 340;
-    track.scrollBy({ left: step, behavior: 'smooth' });
+    track.scrollBy({ left: carouselStep(track), behavior: 'smooth' });
   });
 });
 
