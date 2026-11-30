@@ -17,7 +17,6 @@
     const image = a.photoUrl
       ? `<img src="${a.photoUrl}" alt="${a.name}">`
       : `<span class="team-card-initials">${initials(a.name)}</span>`;
-    const specialty = a.specialties && a.specialties.length ? `<p class="team-card-specialty">${a.specialties[0]}</p>` : '';
     return `
     <a href="agent-detail.html?id=${a.id}" class="team-card reveal">
       <div class="team-card-image">
@@ -25,7 +24,6 @@
         <div class="team-card-overlay">
           <p class="team-card-role">${a.title}</p>
           <h3>${a.name}</h3>
-          ${specialty}
         </div>
       </div>
     </a>`;
