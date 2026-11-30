@@ -250,33 +250,55 @@
       if (window.initReveal) window.initReveal(awardsGrid);
       awardsSection.style.display = '';
 
-      // Auto-advancing slider -- pauses on hover/touch/manual navigation so
-      // it never fights the visitor, and loops back to the start at the end.
+      // Auto-advancing slider -- always moves forward, one card at a time,
+      // and loops seamlessly: the first few cards are cloned onto the end
+      // of the track, so when the clones scroll into view it looks
+      // identical to the real start, and we snap back to position 0
+      // (invisibly, since the content is pixel-identical) right before
+      // continuing forward -- never a visible jump backwards.
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion) {
+        const realCards = [...awardsGrid.querySelectorAll('.award-card')];
+        const realCount = realCards.length;
+        const maxPerView = 4; // matches the desktop breakpoint, the largest of any screen size
+        const cloneCount = Math.min(maxPerView, realCount);
+        if (cloneCount > 0 && realCount > maxPerView) {
+          for (let i = 0; i < cloneCount; i++) {
+            const clone = realCards[i].cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            awardsGrid.appendChild(clone);
+          }
+        }
+
         let awardsAutoTimer = null;
-        let awardsPage = 0;
+        let awardsIndex = 0;
         const awardsStep = () => {
           const card = awardsGrid.querySelector('.award-card');
           if (!card) return 0;
           const gap = parseFloat(getComputedStyle(awardsGrid).columnGap || getComputedStyle(awardsGrid).gap) || 28;
           return card.getBoundingClientRect().width + gap;
         };
-        // Drive the target position from our own page counter rather than
-        // reading scrollLeft back -- at a fast interval the previous smooth
-        // scroll may not have settled yet, and scrollBy from a stale
-        // position was causing it to drift instead of stepping through
-        // every card.
         const awardsAdvance = () => {
           const step = awardsStep();
-          const maxScroll = awardsGrid.scrollWidth - awardsGrid.clientWidth;
-          if (step <= 0 || maxScroll <= 0) return;
-          const totalPages = Math.ceil(maxScroll / step) + 1;
-          awardsPage = (awardsPage + 1) % totalPages;
-          awardsGrid.scrollTo({ left: Math.min(awardsPage * step, maxScroll), behavior: 'smooth' });
+          if (step <= 0) return;
+          if (awardsIndex >= realCount) {
+            // Sitting on the clone-mirrored view -- jump back instantly
+            // (identical pixels, so nothing visibly moves) then keep going.
+            awardsGrid.scrollTo({ left: 0, behavior: 'instant' });
+            awardsIndex = 0;
+          }
+          awardsIndex += 1;
+          awardsGrid.scrollTo({ left: awardsIndex * step, behavior: 'smooth' });
         };
         const stopAwardsAuto = () => { if (awardsAutoTimer) clearInterval(awardsAutoTimer); };
-        const startAwardsAuto = () => { stopAwardsAuto(); awardsAutoTimer = setInterval(awardsAdvance, 3000); };
+        const startAwardsAuto = () => {
+          stopAwardsAuto();
+          // Resync to wherever a manual scroll/click left it, so resuming
+          // never jumps.
+          const step = awardsStep();
+          if (step > 0) awardsIndex = Math.round(awardsGrid.scrollLeft / step) % (realCount + 1);
+          awardsAutoTimer = setInterval(awardsAdvance, 3000);
+        };
         startAwardsAuto();
         awardsGrid.addEventListener('mouseenter', stopAwardsAuto);
         awardsGrid.addEventListener('mouseleave', startAwardsAuto);
