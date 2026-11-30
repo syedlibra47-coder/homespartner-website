@@ -47,7 +47,50 @@ window.HOMEPAGE_CONTENT_DATA = {
   awardsEyebrow: "Recognition",
   awardsHeading: "Awards & Recognition",
   awardsSubtitle: "",
-  awards: [],
+  awards: [
+    {
+      icon: "award",
+      title: "Real Estate Management & Supervision Services",
+      issuer: "DAMAC Signature Success Awards",
+      year: "2025",
+      imageUrl: "assets/photos/awards/damac-signature-success-2025.jpg"
+    },
+    {
+      icon: "award",
+      title: "Real Estate Management & Supervision Services",
+      issuer: "Binghatti Broker Recognition Awards",
+      year: "2026",
+      imageUrl: "assets/photos/awards/binghatti-broker-recognition-2026.jpg"
+    },
+    {
+      icon: "award",
+      title: "Valued Partner Recognition",
+      issuer: "EMAAR Properties",
+      year: "",
+      imageUrl: "assets/photos/awards/emaar-partner-recognition.jpg"
+    },
+    {
+      icon: "award",
+      title: "Mercedes-Benz Places Launch Partner",
+      issuer: "Binghatti",
+      year: "",
+      imageUrl: "assets/photos/awards/binghatti-mercedes-benz-places.jpg"
+    },
+    {
+      icon: "award",
+      title: "Shahrukhz Residences Launch Partner",
+      issuer: "Danube Properties",
+      year: "",
+      imageUrl: "assets/photos/awards/danube-shahrukhz-residences.jpg"
+    },
+    {
+      icon: "award",
+      title: "Valued Partner Recognition",
+      issuer: "Vincitore",
+      year: "",
+      imageUrl: "assets/photos/awards/vincitore-partner-recognition.jpg"
+    }
+  ],
   ctaHeading: "Let's Find Your Next Property",
   ctaSubtitle: "Tell us what you're looking for and a HomesPartner advisor from the office nearest you will be in touch.",
   footerBlurb: "Your Dubai property partner, with reach into the UK, Pakistan and India."
