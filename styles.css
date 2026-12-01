@@ -253,7 +253,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   position: relative;
   overflow: hidden;
   background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-soft) 100%);
-  padding: 130px 0 0;
+  padding: 104px 0 0;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -1778,7 +1778,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 }
 
 @media (max-width: 720px) {
-  .hero, .page-hero:not(.page-hero--banner) { padding: 150px 0 70px; }
+  .hero { padding: 100px 0 70px; }
+  .page-hero:not(.page-hero--banner) { padding: 150px 0 70px; }
   .office-grid, .why-grid { grid-template-columns: 1fr; }
   .listing-card { flex-basis: 86vw; }
   .offplan-project { flex-basis: 88vw; }
