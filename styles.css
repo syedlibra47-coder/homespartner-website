@@ -404,7 +404,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 }
 
 /* ===== SEARCH PANEL (premium white glass, sits directly on the hero photo) ===== */
-.search-panel-wrap { position: relative; max-width: 920px; margin: 56px 0 0; }
+.search-panel-wrap { position: relative; max-width: 736px; margin: 56px 0 0; }
 .search-panel {
   position: relative;
   background: linear-gradient(180deg, rgba(250,247,240,0.97) 0%, rgba(245,241,231,0.94) 100%);
