@@ -25,9 +25,7 @@
     const description = s.pageDescription || s.cardSummary || '';
     return `
     <a href="${href}" class="service-row reveal" data-service-id="${s.id}">
-      <span class="service-row-ghost" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <span class="service-row-icon"><svg viewBox="0 0 24 24" fill="none">${icon}</svg></span>
-      <span class="service-row-index">${String(i + 1).padStart(2, '0')}</span>
       <h3 class="service-row-title">${s.title}</h3>
       <p class="service-row-desc">${description}</p>
       <span class="service-row-link">${s.ctaLabel || 'Learn More'}

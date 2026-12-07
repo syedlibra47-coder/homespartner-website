@@ -732,36 +732,21 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .service-row:hover, .service-row:focus-visible { background-color: rgba(255,255,255,0.035); }
 .service-row:hover .service-row-title, .service-row:focus-visible .service-row-title { color: var(--gold-light); }
 
-.service-row-ghost {
-  position: absolute;
-  z-index: -1;
-  top: -0.25em; right: 10px;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 6.5rem;
-  line-height: 1;
-  color: #fff;
-  opacity: 0.045;
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.4s ease;
-}
-.service-row:hover .service-row-ghost { opacity: 0.08; transform: scale(1.05); }
-
 .service-row-icon {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 60px; height: 60px;
+  width: 86px; height: 86px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, rgba(231,197,152,0.22), rgba(231,197,152,0.06));
   border: 1px solid rgba(231,197,152,0.3);
   color: var(--gold-light);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   box-shadow: 0 0 0 0 rgba(231,197,152,0);
   transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-.service-row-icon svg { width: 26px; height: 26px; }
+.service-row-icon svg { width: 38px; height: 38px; }
 .service-row:hover .service-row-icon {
   background: var(--gold-light);
   border-color: var(--gold-light);
@@ -770,15 +755,6 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   box-shadow: 0 0 24px 4px rgba(231,197,152,0.35);
 }
 
-.service-row-index {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 10px;
-}
 .service-row-title {
   font-family: var(--font-serif);
   font-weight: 600;
