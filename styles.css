@@ -695,125 +695,128 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .carousel-arrow--light { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff; }
 .carousel-arrow--light:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
 
-/* ===== SERVICES ===== */
-.services { padding: 100px 0 0; background: var(--paper); }
+/* ===== SERVICES (bento grid) ===== */
+.services { padding: 100px 0 110px; background: var(--paper); }
 
-/* Sticky stacked scroll reveal (one full-viewport slide per service). Every
-   slide is a direct sibling here (not individually wrapped) so they share
-   one containing block: once a slide becomes stuck at top:0 it stays
-   pinned -- it never has to release or scroll away on its own -- and simply
-   gets painted over once the next slide (later in source order) reaches
-   the top and becomes stuck itself. Pure CSS, no JS required. */
-.service-stack { position: relative; }
-.service-slide {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--navy);
+.service-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(130px, auto);
+  gap: 22px;
+  margin-top: 50px;
 }
-.service-slide-media { position: absolute; inset: 0; }
-.service-slide-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.service-slide-media::after {
+/* 6 services laid out as one large featured tile, two small tiles beside
+   it, one wide tile, and two more wide tiles along the bottom. */
+.bento-tile:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+.bento-tile:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 2; }
+.bento-tile:nth-child(3) { grid-column: 4 / 5; grid-row: 1 / 2; }
+.bento-tile:nth-child(4) { grid-column: 3 / 5; grid-row: 2 / 3; }
+.bento-tile:nth-child(5) { grid-column: 1 / 3; grid-row: 3 / 4; }
+.bento-tile:nth-child(6) { grid-column: 3 / 5; grid-row: 3 / 4; }
+
+.bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  text-decoration: none;
+  background: var(--navy);
+  box-shadow: var(--shadow-soft);
+  min-height: 260px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.bento-tile:nth-child(1) { min-height: 560px; }
+.bento-tile:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+.bento-tile:hover .bento-tile-media img { transform: scale(1.06); }
+.bento-tile-media { position: absolute; inset: 0; }
+.bento-tile-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.bento-tile-media::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(10,15,46,0.94) 0%, rgba(10,15,46,0.8) 38%, rgba(10,15,46,0.4) 68%, rgba(10,15,46,0.1) 100%);
+  background: linear-gradient(180deg, rgba(10,15,46,0.05) 0%, rgba(10,15,46,0.55) 60%, rgba(7,9,28,0.92) 100%);
 }
-
-.service-slide-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
-  padding-top: 110px;
-}
-.service-slide-index {
+.bento-tile-content { position: relative; z-index: 1; padding: 26px; }
+.bento-tile-index {
   display: block;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
   color: var(--gold-light);
-  opacity: 0.55;
-  margin-bottom: 18px;
+  opacity: 0.6;
   line-height: 1;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
 }
-.service-slide-title {
+.bento-tile-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
-  line-height: 1.1;
   color: #fff;
-  margin: 0 0 22px;
+  line-height: 1.15;
+  font-size: 1.3rem;
+  margin: 0 0 8px;
 }
-.service-slide-desc {
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  line-height: 1.7;
-  color: rgba(255,255,255,0.82);
-  max-width: 480px;
-  margin: 0 0 36px;
+.bento-tile-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.8);
+  margin: 0 0 14px;
+  max-width: 420px;
 }
-.service-slide-link {
+.bento-tile-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 28px;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--gold-light);
+}
+.bento-tile-link svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.25s ease; }
+.bento-tile:hover .bento-tile-link svg { transform: translate(2px, -2px); }
+
+/* Featured tile (first) gets the full treatment: bigger type, index number,
+   description and a solid CTA pill instead of a plain text link. */
+.bento-tile:nth-child(1) .bento-tile-content { padding: 36px; }
+.bento-tile:nth-child(1) .bento-tile-title { font-size: clamp(1.8rem, 2.6vw, 2.4rem); margin-bottom: 14px; }
+.bento-tile:nth-child(1) .bento-tile-desc { font-size: 1.02rem; margin-bottom: 22px; }
+.bento-tile:nth-child(1) .bento-tile-link {
+  padding: 14px 26px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
   color: var(--navy-deep);
-  font-weight: 700;
-  font-size: 0.92rem;
-  text-decoration: none;
   box-shadow: 0 14px 30px rgba(169, 138, 69, 0.3);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.service-slide-link svg { width: 16px; height: 16px; flex-shrink: 0; }
-.service-slide-link:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(169, 138, 69, 0.4); }
+.bento-tile:nth-child(1):hover .bento-tile-link { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(169, 138, 69, 0.4); }
+.bento-tile:nth-child(1):hover .bento-tile-link svg { transform: translate(2px, -2px); }
 
-/* Progress / jump navigation for the sticky slide stack -- fixed so it
-   reads correctly regardless of which slide is currently stuck on top. */
-.service-nav {
-  position: fixed;
-  right: 30px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-.service-nav.is-visible { opacity: 1; pointer-events: auto; }
-.service-nav-dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border: 1px solid rgba(255,255,255,0.5);
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-}
-.service-nav-dot:hover { border-color: var(--gold-light); }
-.service-nav-dot.active { background: var(--gold-light); border-color: var(--gold-light); transform: scale(1.35); }
+/* The two small square tiles keep just a title and arrow -- no room for a
+   description without feeling cramped. */
+.bento-tile:nth-child(2) .bento-tile-desc,
+.bento-tile:nth-child(3) .bento-tile-desc { display: none; }
 
-@media (max-width: 720px) {
-  .service-slide-inner { padding-top: 90px; max-width: 100%; }
-  .service-slide-desc { max-width: 100%; }
-  .service-slide-media::after {
-    background: linear-gradient(180deg, rgba(10,15,46,0.5) 0%, rgba(10,15,46,0.88) 55%, rgba(10,15,46,0.97) 100%);
-  }
-  .service-nav {
-    right: auto;
-    left: 50%;
-    top: auto;
-    bottom: 20px;
-    transform: translateX(-50%);
-    flex-direction: row;
-    gap: 12px;
-  }
+@media (max-width: 900px) {
+  .service-bento { grid-template-columns: repeat(2, 1fr); }
+  .bento-tile:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; min-height: 360px; }
+  .bento-tile:nth-child(2) { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .bento-tile:nth-child(3) { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .bento-tile:nth-child(4) { grid-column: 1 / 3; grid-row: 3 / 4; }
+  .bento-tile:nth-child(5) { grid-column: 1 / 3; grid-row: 4 / 5; }
+  .bento-tile:nth-child(6) { grid-column: 1 / 3; grid-row: 5 / 6; }
+}
+@media (max-width: 600px) {
+  .service-bento { grid-template-columns: 1fr; }
+  .bento-tile:nth-child(1),
+  .bento-tile:nth-child(2),
+  .bento-tile:nth-child(3),
+  .bento-tile:nth-child(4),
+  .bento-tile:nth-child(5),
+  .bento-tile:nth-child(6) { grid-column: 1 / 2; grid-row: auto; }
+  .bento-tile:nth-child(1) { min-height: 380px; }
+  .bento-tile:nth-child(2),
+  .bento-tile:nth-child(3) { min-height: 300px; }
+  .bento-tile:nth-child(2) .bento-tile-desc,
+  .bento-tile:nth-child(3) .bento-tile-desc { display: block; }
 }
 
 .card-link {
