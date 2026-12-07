@@ -80,10 +80,31 @@
 
   const heroFiltersRow = document.getElementById('heroFiltersRow');
   if (heroFiltersRow && c.heroFilters) {
+    // A small leading icon per filter, matching the Location field's pin,
+    // so every field in the bar reads consistently rather than just the
+    // first one looking "designed".
+    const filterIcons = {
+      category: '<rect x="4" y="10" width="7" height="10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="13" y="4" width="7" height="16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      beds: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18v2M21 18v2M3 12V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      price: '<path d="M12 3v18M16.5 7c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.5 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    };
+    const fallbackFilterIcon = '<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/>';
+    // Some admin-entered filters leave matchField blank, so fall back to
+    // guessing from the label text rather than showing a generic dot.
+    const iconFor = (f) => {
+      if (filterIcons[f.matchField]) return filterIcons[f.matchField];
+      const label = (f.label || '').toLowerCase();
+      if (label.includes('price')) return filterIcons.price;
+      if (label.includes('bed')) return filterIcons.beds;
+      if (label.includes('type') || label.includes('property')) return filterIcons.category;
+      return fallbackFilterIcon;
+    };
+
     heroFiltersRow.innerHTML = c.heroFilters.map(f => `
       <div class="search-field">
         <span class="search-field-label">${f.label}</span>
         <div class="search-field-control">
+          <svg viewBox="0 0 24 24" fill="none">${iconFor(f)}</svg>
           <select data-match="${f.matchField || ''}">
             <option>Any</option>
             ${(f.options || []).map(o => `<option>${o}</option>`).join('')}
