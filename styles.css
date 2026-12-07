@@ -712,9 +712,12 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   text-decoration: none;
   padding: 36px 34px;
   border-top: 1px solid rgba(255,255,255,0.12);
+  transition: background-color 0.3s ease;
 }
 .service-row:nth-child(-n+3) { border-top: none; }
 .service-row:not(:nth-child(3n)) { border-right: 1px solid rgba(255,255,255,0.12); }
+.service-row:hover, .service-row:focus-visible { background-color: rgba(255,255,255,0.035); }
+.service-row:hover .service-row-title, .service-row:focus-visible .service-row-title { color: var(--gold-light); }
 
 .service-row-icon {
   display: flex;
@@ -745,6 +748,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   color: #fff;
   font-size: 1.3rem;
   margin: 0 0 10px;
+  transition: color 0.25s ease;
 }
 .service-row-desc {
   font-size: 0.92rem;
