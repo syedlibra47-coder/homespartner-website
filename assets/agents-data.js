@@ -20,7 +20,7 @@ window.AGENTS_DATA = [
     id: "syed-usman",
     name: "Syed Usman",
     title: "Property Consultant",
-    photoUrl: null,
+    photoUrl: "assets/photos/agents/syed-usman.webp",
     phone: "971585880859",
     phoneDisplay: "+971 58 588 0859",
     email: "manager@homespartner.ae",
