@@ -1990,10 +1990,10 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 36px;
-  padding-right: 36px;
+  gap: 32px;
+  padding-right: 32px;
   font-family: var(--font-serif);
-  font-size: 1.9rem;
+  font-size: 1.3rem;
   font-style: italic;
   color: var(--ink);
   white-space: nowrap;
@@ -2004,8 +2004,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .marquee-item:hover { color: var(--navy); }
 .marquee-item:hover:visited { color: var(--navy); }
 .marquee-item--logo img {
-  height: 48px;
-  max-width: 190px;
+  height: 30px;
+  max-width: 130px;
   width: auto;
   object-fit: contain;
   filter: grayscale(1);
@@ -2016,8 +2016,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .marquee-item svg { flex-shrink: 0; color: var(--gold-dark); }
 @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 720px) {
-  .marquee-item { font-size: 1.3rem; gap: 24px; padding-right: 24px; }
-  .marquee-item--logo img { height: 36px; max-width: 148px; }
+  .marquee-item { font-size: 1.05rem; gap: 20px; padding-right: 20px; }
+  .marquee-item--logo img { height: 24px; max-width: 104px; }
 }
 
 /* ===== PROPERTY MATCH QUIZ ===== */
