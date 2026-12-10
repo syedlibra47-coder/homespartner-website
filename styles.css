@@ -1788,6 +1788,9 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 @media (max-width: 720px) {
   .hero { padding: 100px 0 70px; }
   .page-hero:not(.page-hero--banner) { padding: 150px 0 70px; }
+  /* A fixed gap reads more reliably than auto-margin push-to-bottom once
+     the hero has less text content above the search panel. */
+  .hero-inner .search-panel-wrap { margin-top: 36px; }
   .office-grid, .why-grid { grid-template-columns: 1fr; }
   .listing-card { flex-basis: 86vw; }
   .offplan-project { flex-basis: 88vw; }
