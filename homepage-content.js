@@ -34,7 +34,13 @@
   if (heroSubtitleEl) {
     const subtitle = (c.heroSubtitle || '').trim();
     if (subtitle) {
-      heroSubtitleEl.textContent = subtitle;
+      // A literal line break in the admin text forces a line break here too.
+      const lines = subtitle.split('\n').map(l => l.trim()).filter(Boolean);
+      heroSubtitleEl.textContent = '';
+      lines.forEach((line, i) => {
+        heroSubtitleEl.append(document.createTextNode(line));
+        if (i < lines.length - 1) heroSubtitleEl.appendChild(document.createElement('br'));
+      });
       heroSubtitleEl.style.display = '';
     } else {
       heroSubtitleEl.style.display = 'none';

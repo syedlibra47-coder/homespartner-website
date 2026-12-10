@@ -1,7 +1,7 @@
 window.HOMEPAGE_CONTENT_DATA = {
   heroBadgeText: "4.9 Rated · Dubai Property Specialists",
   heroHeading: "Dubai Real Estate, Handled Right",
-  heroSubtitle: "Buy, rent, sell or invest off-plan in Dubai, then leave the upkeep to us — property management and maintenance once you own it. Backed by our own desks in London, Karachi and Ahmedabad for clients investing from abroad.",
+  heroSubtitle: "Buy, rent, sell or invest off-plan — all in one place.\nProperty management and maintenance once you own it.",
   heroBgType: "image",
   heroBgImage: "assets/photos/dubai-marina-towers.jpg",
   heroBgVideoId: "",
