@@ -2,7 +2,7 @@ window.FAQS_DATA = [
   {
     id: "main-office-location",
     question: "Where is HomesPartner Real Estate's main office?",
-    answer: "Our head office is in Dubai at Office M-55, The Curve Building, Sheikh Zayed Road, Al Quoz 3 — a short drive from Downtown Dubai, Business Bay and Dubai Marina.",
+    answer: "Our head office is in Dubai at Office M-55, The Curve Building, Sheikh Zayed Road, Al Quoz 3, a short drive from Downtown Dubai, Business Bay and Dubai Marina.",
     sortOrder: 0
   },
   {
@@ -20,7 +20,7 @@ window.FAQS_DATA = [
   {
     id: "buy-from-abroad",
     question: "Can HomesPartner help me buy property in Dubai from abroad?",
-    answer: "Absolutely — remote and overseas property purchases are one of our specialties. Our UK, Pakistan and India desks work directly with our Dubai team to manage viewings, paperwork and handover on your behalf.",
+    answer: "Absolutely. Remote and overseas property purchases are one of our specialties. Our UK, Pakistan and India desks work directly with our Dubai team to manage viewings, paperwork and handover on your behalf.",
     sortOrder: 3
   }
 ];

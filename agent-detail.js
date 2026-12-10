@@ -14,7 +14,7 @@
   const WHATSAPP_MESSAGE = `Hi ${agent.name}, I'd like to know more about a property.`;
   const waHref = `https://wa.me/${agent.phone}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
-  document.getElementById('pageTitle').textContent = `${agent.name} — HomesPartner Real Estate`;
+  document.getElementById('pageTitle').textContent = `${agent.name} | HomesPartner Real Estate`;
 
   document.getElementById('agentBreadcrumb').innerHTML = `
     <a href="index.html#top">Home</a><span class="sep">/</span>

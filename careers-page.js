@@ -25,7 +25,7 @@
 
   const cvEmail = content.cvEmail || 'info@homespartner.ae';
   const cvBtn = document.getElementById('careersCvButton');
-  if (cvBtn) cvBtn.href = `mailto:${cvEmail}?subject=${encodeURIComponent('Career Enquiry — HomesPartner')}`;
+  if (cvBtn) cvBtn.href = `mailto:${cvEmail}?subject=${encodeURIComponent('Career Enquiry - HomesPartner')}`;
 
   // ----- Why Join value props -----
   const valuePropsGrid = document.getElementById('careersValuePropsGrid');

@@ -24,7 +24,7 @@
   setText('contactFaqEyebrow', content.faqEyebrow);
   setText('contactFaqHeading', content.faqHeading);
   if (document.title.trim() === '' || document.title.includes('Contact')) {
-    document.title = `Contact Us — HomesPartner Real Estate | Dubai, UK, Pakistan & India Offices`;
+    document.title = `Contact Us | HomesPartner Real Estate | Dubai, UK, Pakistan & India Offices`;
   }
 
   // ----- Office cards -----

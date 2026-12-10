@@ -54,10 +54,10 @@
           size_sqft: document.getElementById('val_sizeSqft').value
         });
         if (error) throw error;
-        valuationNote.textContent = 'Thanks — a HomesPartner advisor will be in touch with your valuation shortly.';
+        valuationNote.textContent = 'Thanks, a HomesPartner advisor will be in touch with your valuation shortly.';
         valuationForm.reset();
       } catch (err) {
-        valuationNote.textContent = 'Something went wrong — please contact us directly instead.';
+        valuationNote.textContent = 'Something went wrong. Please contact us directly instead.';
       } finally {
         valuationSubmitBtn.disabled = false;
         valuationSubmitBtn.textContent = 'Get My Free Valuation';

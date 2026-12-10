@@ -9,7 +9,7 @@ window.SERVICES_DATA = [
     title: "Buying",
     cardSummary: "Find and secure your ideal home or investment property with expert market guidance, negotiation and full transaction support.",
     pageHeading: "Find and Secure Your Next Property",
-    pageDescription: "Whether it's a first home, an upgrade or an investment, we match you to the right property and carry the transaction through to keys-in-hand — with expert market guidance and firm negotiation on your side.",
+    pageDescription: "Whether it's a first home, an upgrade or an investment, we match you to the right property and carry the transaction through to keys-in-hand, with expert market guidance and firm negotiation on your side.",
     checklist: [
       "Search brief matched to budget, area and must-haves",
       "Off-market and pre-launch access through our developer relationships",
@@ -44,7 +44,7 @@ window.SERVICES_DATA = [
     title: "Sell",
     cardSummary: "A free, no-obligation valuation followed by professional photography, listing and negotiation through to handover.",
     pageHeading: "List With Confidence, Sell at the Right Price",
-    pageDescription: "We start with an honest, data-backed valuation — then handle marketing, buyer screening and negotiation so your sale closes cleanly and at the best achievable price.",
+    pageDescription: "We start with an honest, data-backed valuation, then handle marketing, buyer screening and negotiation so your sale closes cleanly and at the best achievable price.",
     checklist: [
       "Free, no-obligation market valuation",
       "Professional photography and floor plans",
@@ -77,9 +77,9 @@ window.SERVICES_DATA = [
     id: "property-management",
     icon: "clock",
     title: "Property Management",
-    cardSummary: "Tenant sourcing, rent collection, lease renewals and owner reporting — your asset run hands-free, year-round.",
+    cardSummary: "Tenant sourcing, rent collection, lease renewals and owner reporting: your asset run hands-free, year-round.",
     pageHeading: "Your Asset, Run Hands-Free",
-    pageDescription: "From tenant sourcing to owner reporting, we manage your Dubai property year-round so you get the return without the day-to-day involvement — wherever in the world you are.",
+    pageDescription: "From tenant sourcing to owner reporting, we manage your Dubai property year-round so you get the return without the day-to-day involvement, wherever in the world you are.",
     checklist: [
       "Tenant sourcing, screening and lease management",
       "Rent collection and monthly owner statements",
@@ -95,9 +95,9 @@ window.SERVICES_DATA = [
     id: "property-maintenance",
     icon: "wrench",
     title: "Property Maintenance",
-    cardSummary: "AC servicing, repairs, cleaning and handyman visits on call — so your property stays guest- and tenant-ready.",
+    cardSummary: "AC servicing, repairs, cleaning and handyman visits on call, so your property stays guest- and tenant-ready.",
     pageHeading: "Guest- and Tenant-Ready, On Call",
-    pageDescription: "AC servicing, repairs, cleaning and handyman visits — booked on demand or scheduled year-round, so your property stays in show-ready condition between tenancies or guests.",
+    pageDescription: "AC servicing, repairs, cleaning and handyman visits, booked on demand or scheduled year-round, so your property stays in show-ready condition between tenancies or guests.",
     checklist: [
       "AC servicing and deep cleaning",
       "Plumbing, electrical and handyman call-outs",

@@ -40,7 +40,7 @@ window.LISTINGS_DATA = {
     tags: ["Apartment", "Furnished", "Marina View"],
     hero: "assets/photos/dubai-marina-towers.jpg",
     gallery: ["assets/photos/dubai-marina-towers.jpg", "assets/photos/interior-dining.jpg", "assets/photos/interior-kitchen.jpg", "assets/photos/hero-dubai-marina.jpg"],
-    description: "A fully furnished two-bedroom in the heart of Dubai Marina, with unobstructed tower and marina-walk views from a wraparound balcony. Move-in ready with premium finishes throughout — ideal for professionals who want the promenade, restaurants and metro on their doorstep.",
+    description: "A fully furnished two-bedroom in the heart of Dubai Marina, with unobstructed tower and marina-walk views from a wraparound balcony. Move-in ready with premium finishes throughout, ideal for professionals who want the promenade, restaurants and metro on their doorstep.",
     amenities: ["Fully Furnished", "Marina View Balcony", "Swimming Pool", "Gym Access", "Covered Parking (1)", "Central A/C", "Concierge Service", "Pet Friendly"],
     agent: { name: "Syed Usman", phone: "971585880859", phoneDisplay: "+971 58 588 0859", email: "manager@homespartner.ae" }
   },
@@ -60,7 +60,7 @@ window.LISTINGS_DATA = {
     tags: ["Apartment", "Burj View", "High Floor"],
     hero: "assets/photos/burj-khalifa.jpg",
     gallery: ["assets/photos/burj-khalifa.jpg", "assets/photos/interior-living.jpg", "assets/photos/business-bay.jpg", "assets/photos/interior-kitchen.jpg"],
-    description: "A high-floor two-bedroom with a direct, uninterrupted view of Burj Khalifa and the Dubai Fountain. Walking distance to Dubai Mall and the Opera District, this is downtown living at its most central — finished to a premium, move-in-ready standard.",
+    description: "A high-floor two-bedroom with a direct, uninterrupted view of Burj Khalifa and the Dubai Fountain. Walking distance to Dubai Mall and the Opera District, this is downtown living at its most central, finished to a premium, move-in-ready standard.",
     amenities: ["Burj Khalifa View", "Fountain View", "Swimming Pool", "Gym Access", "Covered Parking (1)", "Central A/C", "24/7 Security", "Built-in Wardrobes"],
     agent: { name: "Syed Salman Ali", phone: "971545325328", phoneDisplay: "+971 54 532 5328", email: "salman@homespartner.ae" }
   },
@@ -81,7 +81,7 @@ window.LISTINGS_DATA = {
     tags: ["Loft", "Furnished", "Canal View"],
     hero: "assets/photos/business-bay.jpg",
     gallery: ["assets/photos/business-bay.jpg", "assets/photos/interior-kitchen.jpg", "assets/photos/interior-dining.jpg", "assets/photos/burj-khalifa.jpg"],
-    description: "A double-height loft on the Business Bay canal, fully furnished with a mezzanine bedroom and floor-to-ceiling glazing. Steps from the canal boardwalk and a short drive to Downtown — a distinctive layout for tenants who want more than a standard one-bedroom.",
+    description: "A double-height loft on the Business Bay canal, fully furnished with a mezzanine bedroom and floor-to-ceiling glazing. Steps from the canal boardwalk and a short drive to Downtown, a distinctive layout for tenants who want more than a standard one-bedroom.",
     amenities: ["Fully Furnished", "Canal View", "Double-Height Ceilings", "Swimming Pool", "Gym Access", "Covered Parking (1)", "Central A/C", "Concierge Service"],
     agent: { name: "Syed Hussain", phone: "971585210926", phoneDisplay: "+971 58 521 0926", email: "syed@homespartner.ae" }
   },

@@ -10,7 +10,7 @@
     return;
   }
 
-  document.getElementById('pageTitle').textContent = `${project.title} — ${project.community} | HomesPartner Real Estate`;
+  document.getElementById('pageTitle').textContent = `${project.title}, ${project.community} | HomesPartner Real Estate`;
   document.getElementById('offplanDeveloperEyebrow').textContent = `By ${project.developer}`;
   document.getElementById('offplanTitle').textContent = project.title;
   document.getElementById('offplanLocation').textContent = `${project.community}, ${project.city}`;
@@ -100,7 +100,7 @@
     const plan = project.paymentPlans[index];
     planTimeline.innerHTML = plan.segments.map(s => `<div class="payment-plan-segment" style="flex:${s.pct}">${s.pct}%</div>`).join('');
     planLegend.innerHTML = plan.segments.map(s => `
-      <div class="payment-plan-legend-item"><span class="payment-plan-legend-dot"></span>${s.name} — ${s.pct}%</div>`).join('');
+      <div class="payment-plan-legend-item"><span class="payment-plan-legend-dot"></span>${s.name}: ${s.pct}%</div>`).join('');
     planNote.textContent = plan.note;
   }
 
@@ -129,7 +129,7 @@
   const enquiryNote = document.getElementById('offplanEnquiryNote');
   enquiryForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    enquiryNote.textContent = `Thanks — a HomesPartner advisor will contact you about ${project.title} shortly.`;
+    enquiryNote.textContent = `Thanks, a HomesPartner advisor will contact you about ${project.title} shortly.`;
     enquiryForm.reset();
   });
 

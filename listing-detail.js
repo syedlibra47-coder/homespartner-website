@@ -15,7 +15,7 @@
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   // ----- Title / meta -----
-  document.getElementById('pageTitle').textContent = `${listing.title} — ${listing.community} | HomesPartner Real Estate`;
+  document.getElementById('pageTitle').textContent = `${listing.title}, ${listing.community} | HomesPartner Real Estate`;
   document.getElementById('detailTitle').textContent = listing.title;
   document.getElementById('detailLocation').textContent = `${listing.community}, ${listing.city}`;
   document.getElementById('detailRef').textContent = listing.permitNumber || '';
@@ -149,10 +149,10 @@
         listing_title: listing.title
       });
       if (error) throw error;
-      enquiryNote.textContent = `Thanks — ${listing.agent.name} will reach out shortly.`;
+      enquiryNote.textContent = `Thanks, ${listing.agent.name} will reach out shortly.`;
       enquiryForm.reset();
     } catch (err) {
-      enquiryNote.textContent = 'Something went wrong sending your enquiry — please WhatsApp or call us directly instead.';
+      enquiryNote.textContent = 'Something went wrong sending your enquiry. Please WhatsApp or call us directly instead.';
     } finally {
       enquirySubmitBtn.disabled = false;
       enquirySubmitBtn.textContent = 'Send Enquiry';

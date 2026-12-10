@@ -279,10 +279,10 @@
       if (error) throw error;
       saveSearchForm.style.display = 'none';
       saveSearchBtn.classList.remove('is-active');
-      saveSearchNote.textContent = "Saved — we'll follow up when matching homes come in.";
+      saveSearchNote.textContent = "Saved. We'll follow up when matching homes come in.";
       saveSearchForm.reset();
     } catch (err) {
-      saveSearchNote.textContent = 'Something went wrong — please try again.';
+      saveSearchNote.textContent = 'Something went wrong. Please try again.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Notify Me';

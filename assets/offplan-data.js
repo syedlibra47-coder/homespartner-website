@@ -19,7 +19,7 @@ window.OFFPLAN_DATA = {
     roi: "5%",
     hero: "assets/photos/interior-living.jpg",
     gallery: ["assets/photos/interior-living.jpg", "assets/photos/interior-kitchen.jpg", "assets/photos/interior-dining.jpg", "assets/photos/dubai-marina-towers.jpg"],
-    description: "A two-storey lobby library with 10,000 physical books and a private reading nook built into every home — The Archive brings a literary theme to Dubai Land Residence Complex. Studios, one, two and three-bedroom homes sit within a resort-style podium built for slow mornings and long evenings.",
+    description: "A two-storey lobby library with 10,000 physical books and a private reading nook built into every home. The Archive brings a literary theme to Dubai Land Residence Complex. Studios, one, two and three-bedroom homes sit within a resort-style podium built for slow mornings and long evenings.",
     unitTypes: [
       { type: "Studio", size: "from 360 sq.ft", price: "from AED 666,000" },
       { type: "1 Bed Compact", size: "from 546 sq.ft", price: "from AED 890,000" },
@@ -162,7 +162,7 @@ window.OFFPLAN_DATA = {
     roi: "6.8%",
     hero: "assets/photos/palm-jumeirah.jpg",
     gallery: ["assets/photos/palm-jumeirah.jpg", "assets/photos/interior-living.jpg", "assets/photos/interior-dining.jpg", "assets/photos/dubai-marina-towers.jpg"],
-    description: "Creek Vista Heights sits directly on the Dubai Creek Harbour promenade with Downtown skyline views across the water — a mix of waterfront apartments and townhouse-style villas with an investor-friendly 10% entry point.",
+    description: "Creek Vista Heights sits directly on the Dubai Creek Harbour promenade with Downtown skyline views across the water, a mix of waterfront apartments and townhouse-style villas with an investor-friendly 10% entry point.",
     unitTypes: [
       { type: "1 Bed", size: "from 720 sq.ft", price: "from AED 750,000" },
       { type: "3 Bed Villa", size: "from 2,400 sq.ft", price: "from AED 3,200,000" },
@@ -205,7 +205,7 @@ window.OFFPLAN_DATA = {
     roi: "5.9%",
     hero: "assets/photos/business-bay.jpg",
     gallery: ["assets/photos/business-bay.jpg", "assets/photos/interior-kitchen.jpg", "assets/photos/interior-dining.jpg", "assets/photos/burj-khalifa.jpg"],
-    description: "Nearing handover on the Business Bay canal, Skyline pairs mixed-use apartments and boutique office floors with canal-boardwalk access — a near-complete asset with a fast 60/40 close for buyers who want certainty.",
+    description: "Nearing handover on the Business Bay canal, Skyline pairs mixed-use apartments and boutique office floors with canal-boardwalk access, a near-complete asset with a fast 60/40 close for buyers who want certainty.",
     unitTypes: [
       { type: "1 Bed", size: "from 810 sq.ft", price: "from AED 1,100,000" },
       { type: "2 Bed", size: "from 1,240 sq.ft", price: "from AED 1,780,000" },
@@ -336,7 +336,7 @@ window.OFFPLAN_DATA = {
     roi: "6.4%",
     hero: "assets/photos/interior-dining.jpg",
     gallery: ["assets/photos/interior-dining.jpg", "assets/photos/interior-kitchen.jpg", "assets/photos/business-bay.jpg", "assets/photos/hero-dubai-marina.jpg"],
-    description: "A family-first townhouse community in Al Furjan with private gardens, a central park spine and Metro access — Al Furjan Green Homes is built for buyers who want space without leaving the city.",
+    description: "A family-first townhouse community in Al Furjan with private gardens, a central park spine and Metro access. Al Furjan Green Homes is built for buyers who want space without leaving the city.",
     unitTypes: [
       { type: "3 Bed Townhouse", size: "from 1,980 sq.ft", price: "from AED 1,650,000" },
       { type: "4 Bed Townhouse", size: "from 2,450 sq.ft", price: "from AED 2,150,000" }

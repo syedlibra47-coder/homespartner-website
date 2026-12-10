@@ -21,11 +21,11 @@
           throw error;
         }
       } else {
-        note.textContent = 'Subscribed — thanks!';
+        note.textContent = 'Subscribed, thanks!';
         form.reset();
       }
     } catch (err) {
-      note.textContent = 'Something went wrong — please try again.';
+      note.textContent = 'Something went wrong. Please try again.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Subscribe';

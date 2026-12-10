@@ -50,7 +50,7 @@
       card.innerHTML = `
         ${progressHtml}
         <p class="quiz-step-label">Last step</p>
-        <h3 class="quiz-result-heading">Great — we've got what we need</h3>
+        <h3 class="quiz-result-heading">Great, we've got what we need</h3>
         <p class="quiz-result-sub">Tell us where to send your shortlist and a HomesPartner advisor will match you to current listings and follow up on WhatsApp.</p>
         <form class="quiz-form" id="quizContactForm">
           <label>Your name <input type="text" id="quiz_name" autocomplete="name" required></label>
@@ -87,7 +87,7 @@
           if (error) throw error;
           showSuccess();
         } catch (err) {
-          note.textContent = 'Something went wrong — please try again.';
+          note.textContent = 'Something went wrong. Please try again.';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Get My Shortlist';
         }
@@ -101,7 +101,7 @@
         <div class="quiz-success-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
         </div>
-        <h3 class="quiz-result-heading">Thanks — we've got your answers</h3>
+        <h3 class="quiz-result-heading">Thanks, we've got your answers</h3>
         <p class="quiz-result-sub">A HomesPartner advisor will review them and WhatsApp you a shortlist shortly.</p>
         <button type="button" class="quiz-restart" id="quizRestartBtn2" style="margin:0 auto;text-align:center;">Start a new search</button>
       </div>`;

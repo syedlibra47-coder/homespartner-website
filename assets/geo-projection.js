@@ -74,7 +74,7 @@ window.renderOfficeMap = function (offices, routeGroupId, nodeGroupId) {
     { dx: -12, dy: 4, anchor: 'end' },
     { dx: 0, dy: 24, anchor: 'middle' }
   ];
-  const placedBoxes = [labelBox('Dubai — Main Office', hubPos.x, hubPos.y + 41, 'middle')];
+  const placedBoxes = [labelBox('Dubai - Main Office', hubPos.x, hubPos.y + 41, 'middle')];
 
   function pickLabelPos(pos, text) {
     let best = labelCandidates[0], bestScore = Infinity;

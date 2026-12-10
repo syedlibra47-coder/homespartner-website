@@ -1,10 +1,10 @@
 window.CONTACT_CONTENT_DATA = {
   heroEyebrow: "Get In Touch",
   heroHeading: "Contact HomesPartner Real Estate",
-  heroSubtitle: "Speak to a Dubai property specialist about buying, renting, selling or investing off-plan — or reach our overseas desks in the UK, Pakistan and India.",
+  heroSubtitle: "Speak to a Dubai property specialist about buying, renting, selling or investing off-plan, or reach our overseas desks in the UK, Pakistan and India.",
   introEyebrow: "Who We Are",
   introHeading: "Dubai Property Experts, Trusted Since 2007",
-  introParagraph1: "HomesPartner Real Estate has guided buyers, tenants, sellers and investors through the Dubai property market since 2007. Our Sheikh Zayed Road head office runs full-service brokerage, off-plan sales, property management and asset management for residential and commercial real estate across the city — while our international desks in the United Kingdom, Pakistan and India help overseas clients invest in Dubai property with confidence, from first enquiry to handover and beyond.",
+  introParagraph1: "HomesPartner Real Estate has guided buyers, tenants, sellers and investors through the Dubai property market since 2007. Our Sheikh Zayed Road head office runs full-service brokerage, off-plan sales, property management and asset management for residential and commercial real estate across the city, while our international desks in the United Kingdom, Pakistan and India help overseas clients invest in Dubai property with confidence, from first enquiry to handover and beyond.",
   introParagraph2: "Whether you're searching for an apartment in Dubai Marina, a villa on Palm Jumeirah, an off-plan launch in Dubai Creek Harbour, or need a trusted partner to manage a property you already own, our team is one message away.",
   networkEyebrow: "Our Global Network",
   networkHeading: "Four Offices, One Dedicated Team",

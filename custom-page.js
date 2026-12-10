@@ -8,7 +8,7 @@
 
   function notFound() {
     heading.textContent = 'Page Not Found';
-    document.title = 'Page Not Found — HomesPartner Real Estate';
+    document.title = 'Page Not Found | HomesPartner Real Estate';
     blocksContainer.innerHTML = '<div class="container" style="padding:60px 0;text-align:center;"><p><a href="index.html">Return to homepage &rarr;</a></p></div>';
   }
 
@@ -20,8 +20,8 @@
 
     if (error || !data) { notFound(); return; }
 
-    document.title = `${data.title} — HomesPartner Real Estate`;
-    document.getElementById('pageTitleTag').textContent = `${data.title} — HomesPartner Real Estate`;
+    document.title = `${data.title} | HomesPartner Real Estate`;
+    document.getElementById('pageTitleTag').textContent = `${data.title} | HomesPartner Real Estate`;
     const metaDesc = document.getElementById('pageMetaDescription');
     if (metaDesc && data.seo_description) metaDesc.setAttribute('content', data.seo_description);
     heading.textContent = data.title;

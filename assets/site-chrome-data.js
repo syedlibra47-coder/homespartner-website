@@ -32,7 +32,7 @@ window.SITE_CHROME_DATA = {
     {
       heading: "Offices",
       links: [
-        { label: "Dubai — Main Office", href: "contact.html" },
+        { label: "Dubai - Main Office", href: "contact.html" },
         { label: "United Kingdom", href: "contact.html" },
         { label: "Pakistan", href: "contact.html" },
         { label: "India", href: "contact.html" }
