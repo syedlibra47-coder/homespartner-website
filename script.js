@@ -93,13 +93,14 @@ window.initReveal();
 // its last card at full opacity.
 function updateCarouselFade(track) {
   const max = track.scrollWidth - track.clientWidth;
-  const fade = 56;
+  const fade = 36;
+  const edge = 'rgba(0,0,0,0.55)';
   const canLeft = max > 1 && track.scrollLeft > 4;
   const canRight = max > 1 && track.scrollLeft < max - 4;
   let mask = 'none';
-  if (canLeft && canRight) mask = `linear-gradient(to right, transparent 0, #000 ${fade}px, #000 calc(100% - ${fade}px), transparent 100%)`;
-  else if (canRight) mask = `linear-gradient(to right, #000 calc(100% - ${fade}px), transparent 100%)`;
-  else if (canLeft) mask = `linear-gradient(to left, #000 calc(100% - ${fade}px), transparent 100%)`;
+  if (canLeft && canRight) mask = `linear-gradient(to right, ${edge} 0, #000 ${fade}px, #000 calc(100% - ${fade}px), ${edge} 100%)`;
+  else if (canRight) mask = `linear-gradient(to right, #000 calc(100% - ${fade}px), ${edge} 100%)`;
+  else if (canLeft) mask = `linear-gradient(to left, #000 calc(100% - ${fade}px), ${edge} 100%)`;
   track.style.webkitMaskImage = mask;
   track.style.maskImage = mask;
 }
