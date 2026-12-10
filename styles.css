@@ -593,10 +593,13 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 .hero h1 {
   color: #fff;
-  font-weight: 500;
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  line-height: 1.06;
-  max-width: 760px;
+  font-family: 'Fraunces', var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 460;
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  max-width: 700px;
   margin: 0 0 20px;
 }
 
