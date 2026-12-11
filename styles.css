@@ -36,7 +36,7 @@
 
   --shadow-soft: 0 10px 15px rgba(31, 39, 92, 0.06);
   --shadow-card: 0 20px 25px rgba(31, 39, 92, 0.15);
-  --radius: 16px;
+  --radius: 10px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1049,7 +1049,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   gap: 14px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: 22px 24px;
   margin-bottom: 44px;
 }
@@ -1223,7 +1223,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 .listings-map {
   height: 640px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
 }
@@ -1630,7 +1630,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   aspect-ratio: 1 / 1;
   margin-bottom: 26px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: #fff;
   box-shadow: 0 18px 36px rgba(0,0,0,0.3);
 }
@@ -1724,7 +1724,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .cta-form-embed {
   position: relative;
   background: linear-gradient(180deg, #fff 0%, var(--paper) 100%);
-  border-radius: 20px;
+  border-radius: var(--radius);
   padding: 18px;
   box-shadow: 0 40px 80px rgba(2,3,12,0.4);
   overflow: hidden;
@@ -1985,7 +1985,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   max-height: 88vh;
   aspect-ratio: var(--popup-w, 480) / var(--popup-h, 600);
   background: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
   transform: scale(0.94);
@@ -2082,7 +2082,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .quiz-intro p { margin-top: 16px; font-size: 1.08rem; line-height: 1.6; color: var(--gray); }
 .quiz-card {
   padding: 40px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-soft) 100%);
   box-shadow: 0 30px 60px rgba(8,10,26,0.35);
   color: #fff;
