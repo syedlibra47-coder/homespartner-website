@@ -333,32 +333,48 @@
       <form class="cta-form" id="ctaForm">
         <label class="cta-field">
           <span>Name</span>
-          <input type="text" id="cta_name" autocomplete="name" required>
+          <div class="cta-field-control">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="text" id="cta_name" autocomplete="name" required>
+          </div>
         </label>
         <div class="cta-field-row">
           <label class="cta-field">
             <span>Phone / WhatsApp</span>
-            <input type="tel" id="cta_phone" autocomplete="tel" required>
+            <div class="cta-field-control">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5c0-.6.4-1 1-1h3.1c.5 0 .9.3 1 .8l.9 3.4c.1.4 0 .9-.4 1.1L8 10.6c1 2.3 2.9 4.2 5.2 5.2l1.3-1.6c.3-.3.7-.4 1.1-.4l3.4.9c.5.1.8.5.8 1V19c0 .6-.4 1-1 1h-1C9.9 20 4 14.1 4 6V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <input type="tel" id="cta_phone" autocomplete="tel" required>
+            </div>
           </label>
           <label class="cta-field">
             <span>Email</span>
-            <input type="email" id="cta_email" autocomplete="email">
+            <div class="cta-field-control">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <input type="email" id="cta_email" autocomplete="email">
+            </div>
           </label>
         </div>
         <label class="cta-field">
           <span>I'm Interested In&hellip;</span>
-          <select id="cta_interest">
-            <option value="">Please select</option>
-            <option value="Buying">Buying</option>
-            <option value="Renting">Renting</option>
-            <option value="Selling">Selling</option>
-            <option value="Off-Plan Investment">Off-Plan Investment</option>
-            <option value="Property Management">Property Management</option>
-          </select>
+          <div class="cta-field-control">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="7" height="10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="13" y="4" width="7" height="16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <select id="cta_interest">
+              <option value="">Please select</option>
+              <option value="Buying">Buying</option>
+              <option value="Renting">Renting</option>
+              <option value="Selling">Selling</option>
+              <option value="Off-Plan Investment">Off-Plan Investment</option>
+              <option value="Property Management">Property Management</option>
+            </select>
+            <svg class="cta-field-chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
         </label>
         <label class="cta-field">
           <span>Message</span>
-          <textarea id="cta_message" rows="3"></textarea>
+          <div class="cta-field-control cta-field-control--textarea">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <textarea id="cta_message" rows="3"></textarea>
+          </div>
         </label>
         <div class="cta-form-actions">
           <button type="submit" class="btn btn-gold cta-submit" id="ctaSubmitBtn">Connect With HomesPartner &rarr;</button>

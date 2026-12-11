@@ -1783,34 +1783,51 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 .cta-form-panel { display: flex; align-items: center; padding: 90px 64px; min-width: 0; }
 .cta-form { width: 100%; max-width: 440px; margin: 0 auto; }
-.cta-field { display: block; margin-bottom: 30px; }
+.cta-field { display: block; margin-bottom: 20px; }
 .cta-field span {
   display: block;
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--gray);
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
-.cta-field input, .cta-field select, .cta-field textarea {
+.cta-field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--tint);
+  padding: 0 16px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.cta-field-control:focus-within {
+  border-color: var(--gold-dark);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(169, 138, 69, 0.1);
+}
+.cta-field-control svg:first-child { width: 17px; height: 17px; color: var(--gold-dark); flex-shrink: 0; }
+.cta-field-control input, .cta-field-control select, .cta-field-control textarea {
   width: 100%;
   border: none;
-  border-bottom: 1px solid var(--line);
-  padding: 7px 0 11px;
+  padding: 14px 0;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--ink);
   background: none;
   outline: none;
   resize: none;
-  transition: border-color 0.2s ease;
 }
-.cta-field input:focus, .cta-field select:focus, .cta-field textarea:focus { border-color: var(--gold-dark); }
-.cta-field select { appearance: none; -webkit-appearance: none; cursor: pointer; }
-.cta-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.cta-form-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+.cta-field-control select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 20px; }
+.cta-field-chevron { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 11px; height: 11px; color: var(--gray); pointer-events: none; }
+.cta-field-control--textarea { align-items: flex-start; }
+.cta-field-control--textarea svg:first-child { margin-top: 14px; }
+.cta-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cta-form-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
 .cta-submit { white-space: nowrap; }
 .cta-form-note-static { font-size: 0.82rem; color: var(--gray); }
 
