@@ -299,28 +299,30 @@
         <p class="eyebrow">Client Reviews</p>
         <h2 class="display">What Our Clients Say</h2>
       </div>
-      <div class="reviews-summary" id="reviewsSummary"></div>
     </div>
 
     <div class="reviews-videos-wrap" id="reviewsVideosWrap" hidden>
       <div class="reviews-videos-head">
         <p class="reviews-videos-label">Watch Client Stories</p>
         <div class="row-head-actions">
-          <button class="carousel-arrow" data-carousel-prev="reviewsVideoTrack" aria-label="Previous">&#8592;</button>
-          <button class="carousel-arrow" data-carousel-next="reviewsVideoTrack" aria-label="Next">&#8594;</button>
+          <button class="carousel-arrow carousel-arrow--light" data-carousel-prev="reviewsVideoTrack" aria-label="Previous">&#8592;</button>
+          <button class="carousel-arrow carousel-arrow--light" data-carousel-next="reviewsVideoTrack" aria-label="Next">&#8594;</button>
         </div>
       </div>
       <div class="carousel-track reviews-video-track" id="reviewsVideoTrack"></div>
     </div>
 
-    <div class="reviews-carousel">
-      <button type="button" class="reviews-nav reviews-nav--prev" id="reviewsPrev" aria-label="Previous reviews">&#8249;</button>
-      <div class="reviews-viewport">
-        <div class="reviews-track" id="reviewsGrid"></div>
-      </div>
-      <button type="button" class="reviews-nav reviews-nav--next" id="reviewsNext" aria-label="Next reviews">&#8250;</button>
+    <div class="reviews-meta-row">
+      <p class="reviews-rated-label" id="reviewsRatedLabel"></p>
+      <button type="button" class="reviews-pause-btn" id="reviewsPauseBtn">
+        <svg class="reviews-pause-icon" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        <span>Pause Reviews</span>
+      </button>
     </div>
-    <div class="reviews-dots" id="reviewsDots"></div>
+  </div>
+
+  <div class="reviews-marquee-wrap">
+    <div class="reviews-marquee-track" id="reviewsGrid"></div>
   </div>
 </section>
 
