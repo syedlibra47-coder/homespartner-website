@@ -343,12 +343,34 @@
   const officeGrid = document.getElementById('officeGridHome');
   if (officeGrid && window.OFFICES_DATA) {
     const offices = [...window.OFFICES_DATA].sort((a, b) => a.sortOrder - b.sortOrder);
-    officeGrid.innerHTML = offices.map(o => `
-      <div class="office-card reveal">
-        <span class="badge badge--gold">${o.badgeLabel}</span>
+    officeGrid.innerHTML = offices.map(o => {
+      const methods = [];
+      if (o.phoneDisplay && o.phone) {
+        methods.push(`<a href="tel:+${o.phone}" class="office-card-method">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 5c0-.6.4-1 1-1h3.1c.5 0 .9.3 1 .8l.9 3.4c.1.4 0 .9-.4 1.1L8 10.6c1 2.3 2.9 4.2 5.2 5.2l1.3-1.6c.3-.3.7-.4 1.1-.4l3.4.9c.5.1.8.5.8 1V19c0 .6-.4 1-1 1h-1C9.9 20 4 14.1 4 6V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          ${o.phoneDisplay}
+        </a>`);
+      }
+      if (o.email) {
+        methods.push(`<a href="mailto:${o.email}" class="office-card-method">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ${o.email}
+        </a>`);
+      }
+      return `
+      <div class="office-card${o.isHub ? ' office-card--hub' : ''} reveal">
+        <div class="office-card-label">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 21V5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v16M5 21h14M5 21h-1.5M19 21h1.5M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          ${o.badgeLabel}
+        </div>
         <h3>${o.title}</h3>
-        <p>${o.address}</p>
-      </div>`).join('');
+        <p class="office-card-address">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>${o.address}</span>
+        </p>
+        ${methods.length ? `<div class="office-card-methods">${methods.join('')}</div>` : ''}
+      </div>`;
+    }).join('');
     if (window.initReveal) window.initReveal(officeGrid);
 
     if (window.renderOfficeMap) window.renderOfficeMap(offices, 'mapRouteLines', 'mapNodes');

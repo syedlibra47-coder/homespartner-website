@@ -1336,39 +1336,79 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 
 .office-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(10,15,46,0.82) 0%, rgba(22,27,69,0.7) 100%);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, rgba(10,15,46,0.88) 0%, rgba(22,27,69,0.76) 100%);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: var(--radius);
-  padding: 34px 26px;
+  padding: 30px 26px 28px;
   text-align: left;
   box-shadow: 0 20px 40px rgba(10,15,46,0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.35s ease;
 }
 .office-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(10,15,46,0.3); border-color: rgba(231,197,152,0.45); }
-
-.office-card h3 {
-  position: relative;
-  display: inline-block;
-  font-size: 1.2rem;
-  margin: 6px 0 14px;
-  padding-bottom: 10px;
-  color: #fff;
-}
-.office-card h3::after {
+.office-card--hub { border-color: rgba(231,197,152,0.4); background: linear-gradient(160deg, rgba(43,33,14,0.55) 0%, rgba(22,27,69,0.82) 55%); }
+.office-card--hub::before {
   content: '';
   position: absolute;
-  left: 0; bottom: 0;
+  top: 0; left: 24px; right: 24px;
   height: 2px;
-  width: 0;
-  background: var(--gold-light);
-  transition: width 0.4s cubic-bezier(.3,.6,.2,1);
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  opacity: 0.9;
 }
-.office-card:hover h3::after { width: 32px; }
 
-.office-card p { color: rgba(255,255,255,0.75); font-size: 0.92rem; }
-.office-card .badge { display: block; width: fit-content; margin-bottom: 8px; }
+.office-card-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+}
+.office-card-label svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.office-card h3 { font-size: 1.15rem; margin: 0 0 12px; color: #fff; }
+
+.office-card-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: rgba(255,255,255,0.68);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  min-height: 62px;
+}
+.office-card-address svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; color: rgba(255,255,255,0.4); }
+
+.office-card-methods {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.office-card-method {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.office-card-method svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--gold-light); }
+.office-card-method:hover { color: var(--gold-light); }
 
 /* ===== YOUTUBE ===== */
 .youtube { padding: 100px 0; background: var(--paper); }
