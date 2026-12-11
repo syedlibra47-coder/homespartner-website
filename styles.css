@@ -868,6 +868,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
   background: var(--navy);
 }
 .listing-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
@@ -1267,6 +1269,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
   background: var(--navy);
 }
 .offplan-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
@@ -1390,6 +1394,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   width: 100%;
   aspect-ratio: 16 / 9;
   border: none;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
   padding: 0;
   margin: 0;
   cursor: pointer;
@@ -1539,6 +1545,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  border-radius: inherit;
   background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
   display: flex;
   align-items: center;
