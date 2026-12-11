@@ -709,11 +709,13 @@ create table if not exists testimonials (
   agent_id text references agents(id) on delete set null,
   featured boolean not null default false, -- show on homepage
   video_id text not null default '',      -- YouTube video ID, optional video testimonial
+  author_photo_url text not null default '', -- optional; falls back to initials avatar if empty
   sort_order int not null default 0,
   created_at timestamptz not null default now()
 );
 
 alter table testimonials add column if not exists video_id text not null default '';
+alter table testimonials add column if not exists author_photo_url text not null default '';
 
 alter table testimonials enable row level security;
 

@@ -1247,6 +1247,7 @@
       document.getElementById('ts_featured').checked = t.featured;
       document.getElementById('ts_videoId').value = t.video_id || '';
       document.getElementById('ts_videoUrl').value = t.video_id ? `https://www.youtube.com/watch?v=${t.video_id}` : '';
+      document.getElementById('ts_authorPhotoUrl').value = t.author_photo_url || '';
     }
     openModal('testimonialModal');
   }
@@ -1271,7 +1272,8 @@
       sort_order: Number(document.getElementById('ts_sortOrder').value),
       review_text: document.getElementById('ts_reviewText').value,
       featured: document.getElementById('ts_featured').checked,
-      video_id: document.getElementById('ts_videoId').value
+      video_id: document.getElementById('ts_videoId').value,
+      author_photo_url: document.getElementById('ts_authorPhotoUrl').value
     };
 
     let error;

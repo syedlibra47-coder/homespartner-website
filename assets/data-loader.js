@@ -202,7 +202,7 @@ window.dataReady = (async function () {
       id: row.id, authorName: row.author_name, authorContext: row.author_context,
       rating: row.rating, reviewText: row.review_text, source: row.source,
       agentId: row.agent_id, featured: row.featured, videoId: row.video_id,
-      sortOrder: row.sort_order
+      authorPhotoUrl: row.author_photo_url, sortOrder: row.sort_order
     };
   }
 
