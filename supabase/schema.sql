@@ -708,9 +708,12 @@ create table if not exists testimonials (
   source text not null default 'Google', -- Google | Direct | ...
   agent_id text references agents(id) on delete set null,
   featured boolean not null default false, -- show on homepage
+  video_id text not null default '',      -- YouTube video ID, optional video testimonial
   sort_order int not null default 0,
   created_at timestamptz not null default now()
 );
+
+alter table testimonials add column if not exists video_id text not null default '';
 
 alter table testimonials enable row level security;
 

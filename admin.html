@@ -279,7 +279,7 @@
     <p style="font-size:0.85rem;color:var(--gray);margin-bottom:16px;">Shown on the homepage (featured only) and on an agent's page if linked to that agent. These are entered manually rather than pulled live from Google — mark the real source so it stays honest.</p>
     <div class="admin-table-wrap">
       <table class="admin-table" id="testimonialsTable">
-        <thead><tr><th>Order</th><th>Author</th><th>Rating</th><th>Agent</th><th>Featured</th><th></th></tr></thead>
+        <thead><tr><th>Order</th><th>Author</th><th>Rating</th><th>Agent</th><th>Video</th><th>Featured</th><th></th></tr></thead>
         <tbody id="testimonialsTableBody"></tbody>
       </table>
     </div>
@@ -1081,6 +1081,11 @@
         <label>Display Order (lower shows first) <input type="number" id="ts_sortOrder" value="0" required></label>
       </div>
       <label class="admin-form-full">Review Text <textarea id="ts_reviewText" rows="4" required></textarea></label>
+      <label class="admin-form-full">Video Testimonial (optional)
+        <input type="text" id="ts_videoUrl" placeholder="Paste a YouTube link, e.g. https://www.youtube.com/watch?v=...">
+      </label>
+      <input type="hidden" id="ts_videoId">
+      <p style="font-size:0.78rem;color:var(--gray);margin:-8px 0 14px;">If set, this shows as a clickable video card instead of a text quote. Rating and review text still save for internal reference.</p>
       <label class="admin-checkbox"><input type="checkbox" id="ts_featured"> Feature on homepage</label>
 
       <div class="admin-form-actions">

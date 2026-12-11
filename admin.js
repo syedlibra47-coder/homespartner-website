@@ -1200,7 +1200,7 @@
     currentTestimonials = data;
     const tbody = document.getElementById('testimonialsTableBody');
     if (!data.length) {
-      tbody.innerHTML = `<tr class="admin-empty-row"><td colspan="6">No reviews yet — click "Add Review" to create one.</td></tr>`;
+      tbody.innerHTML = `<tr class="admin-empty-row"><td colspan="7">No reviews yet — click "Add Review" to create one.</td></tr>`;
       return;
     }
     const agentNameById = {};
@@ -1211,6 +1211,7 @@
         <td>${t.author_name}</td>
         <td>${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</td>
         <td>${t.agent_id ? (agentNameById[t.agent_id] || t.agent_id) : '—'}</td>
+        <td>${t.video_id ? '<span class="featured-dot"></span>' : ''}</td>
         <td>${t.featured ? '<span class="featured-dot"></span>' : ''}</td>
         <td class="admin-row-actions">
           <button class="edit-btn" data-edit="${t.id}">Edit</button>
@@ -1225,6 +1226,7 @@
     document.getElementById('testimonialForm').reset();
     document.getElementById('ts_id').value = '';
     document.getElementById('ts_source').value = 'Google';
+    document.getElementById('ts_videoId').value = '';
     document.getElementById('testimonialFormError').textContent = '';
   }
 
@@ -1243,11 +1245,16 @@
       document.getElementById('ts_sortOrder').value = t.sort_order;
       document.getElementById('ts_reviewText').value = t.review_text;
       document.getElementById('ts_featured').checked = t.featured;
+      document.getElementById('ts_videoId').value = t.video_id || '';
+      document.getElementById('ts_videoUrl').value = t.video_id ? `https://www.youtube.com/watch?v=${t.video_id}` : '';
     }
     openModal('testimonialModal');
   }
 
   document.getElementById('addTestimonialBtn').addEventListener('click', () => openTestimonialForm(null));
+  document.getElementById('ts_videoUrl').addEventListener('input', (e) => {
+    document.getElementById('ts_videoId').value = extractYouTubeId(e.target.value);
+  });
 
   document.getElementById('testimonialForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1263,7 +1270,8 @@
       agent_id: document.getElementById('ts_agentId').value || null,
       sort_order: Number(document.getElementById('ts_sortOrder').value),
       review_text: document.getElementById('ts_reviewText').value,
-      featured: document.getElementById('ts_featured').checked
+      featured: document.getElementById('ts_featured').checked,
+      video_id: document.getElementById('ts_videoId').value
     };
 
     let error;
