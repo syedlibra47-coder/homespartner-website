@@ -326,35 +326,60 @@
   </div>
 </section>
 
-<!-- ===== CTA BANNER ===== -->
-<section class="cta-banner" id="contact">
-  <div class="container cta-inner cta-inner--embed">
-    <p class="eyebrow cta-eyebrow">Get In Touch</p>
-    <h2 class="display" id="ctaHeading">Let's Find Your Next Property</h2>
-    <p id="ctaSubtitle">Tell us what you're looking for and a HomesPartner advisor from the office nearest you will be in touch.</p>
-    <div class="cta-form-embed">
-      <iframe
-        src="https://api.leadconnectorhq.com/widget/form/gcEoDFLQ6bFiP3NlV34B"
-        style="width:100%;height:100%;border:none;border-radius:4px"
-        scrolling="no"
-        id="inline-gcEoDFLQ6bFiP3NlV34B"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="Dubai Website Form"
-        data-height="569"
-        data-layout-iframe-id="inline-gcEoDFLQ6bFiP3NlV34B"
-        data-form-id="gcEoDFLQ6bFiP3NlV34B"
-        title="Dubai Website Form">
-      </iframe>
+<!-- ===== CTA / CONTACT ===== -->
+<section class="contact-cta" id="contact">
+  <div class="cta-split">
+    <div class="cta-form-panel">
+      <form class="cta-form" id="ctaForm">
+        <label class="cta-field">
+          <span>Name</span>
+          <input type="text" id="cta_name" autocomplete="name" required>
+        </label>
+        <div class="cta-field-row">
+          <label class="cta-field">
+            <span>Phone / WhatsApp</span>
+            <input type="tel" id="cta_phone" autocomplete="tel" required>
+          </label>
+          <label class="cta-field">
+            <span>Email</span>
+            <input type="email" id="cta_email" autocomplete="email">
+          </label>
+        </div>
+        <label class="cta-field">
+          <span>I'm Interested In&hellip;</span>
+          <select id="cta_interest">
+            <option value="">Please select</option>
+            <option value="Buying">Buying</option>
+            <option value="Renting">Renting</option>
+            <option value="Selling">Selling</option>
+            <option value="Off-Plan Investment">Off-Plan Investment</option>
+            <option value="Property Management">Property Management</option>
+          </select>
+        </label>
+        <label class="cta-field">
+          <span>Message</span>
+          <textarea id="cta_message" rows="3"></textarea>
+        </label>
+        <div class="cta-form-actions">
+          <button type="submit" class="btn btn-gold cta-submit" id="ctaSubmitBtn">Connect With HomesPartner &rarr;</button>
+          <p class="cta-form-note-static">We reply within one business day.</p>
+        </div>
+        <p class="form-note" id="ctaFormNote"></p>
+      </form>
+    </div>
+
+    <div class="cta-photo-panel">
+      <img src="assets/photos/burj-khalifa.jpg" alt="Burj Khalifa and Downtown Dubai" class="cta-photo-img">
+      <div class="cta-photo-overlay"></div>
+      <div class="cta-photo-content">
+        <p class="eyebrow cta-eyebrow">Get In Touch</p>
+        <h2 class="display" id="ctaHeading">Speak With a Real Estate Specialist Today</h2>
+        <p id="ctaSubtitle">Whether you're looking to buy, invest, sell or manage a property, our team is ready to assist.</p>
+        <div class="cta-details-grid" id="ctaDetailsGrid"></div>
+      </div>
     </div>
   </div>
 </section>
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 
 <!-- ===== FOOTER ===== -->
 <footer class="site-footer">
@@ -404,6 +429,7 @@
 <script src="homepage-content.js"></script>
 <script src="homepage-team.js"></script>
 <script src="homepage-reviews.js"></script>
+<script src="homepage-cta.js"></script>
 <script src="homepage-marquee.js"></script>
 <script src="homepage-quiz.js"></script>
 <script src="newsletter-signup.js"></script>
